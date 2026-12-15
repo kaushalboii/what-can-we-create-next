@@ -72,9 +72,11 @@
     </div>
 
     <button type="button" class="ui-menu" id="js-menu-toggle" aria-expanded="false" aria-controls="js-nav-overlay" aria-label="Toggle navigation menu">
-      <span class="ui-menu-track">
-        <span class="y">CLOSE</span>
-        <span class="y">MENU</span>
+      <span class="ui-menu-clip">
+        <span class="ui-menu-track">
+          <span class="y">MENU</span>
+          <span class="y">CLOSE</span>
+        </span>
       </span>
     </button>
   </header>
@@ -170,12 +172,14 @@
               <span>Explore Seed Ideas</span>
             </a>
           </div>
-          <div class="bloom-hud glass-card js-iv" aria-label="3D Living Sculpture Controls">
-            <div class="bloom-stage-tabs" role="group" aria-label="3D Sculpture View">
-              <button type="button" class="hud-tab is-active" data-sculpture="auto">Auto Scroll</button>
+          <div class="bloom-hud glass-card js-iv" aria-label="3D Living Story Controls">
+            <div class="bloom-stage-tabs" role="group" aria-label="Story Chapters">
+              <button type="button" class="hud-tab is-active" data-sculpture="auto">Auto Story</button>
               <button type="button" class="hud-tab" data-sculpture="mind">01 Mind</button>
-              <button type="button" class="hud-tab" data-sculpture="hand">02 Hand</button>
-              <button type="button" class="hud-tab" data-sculpture="backbone">03 Backbone</button>
+              <button type="button" class="hud-tab" data-sculpture="passing">02 Seed</button>
+              <button type="button" class="hud-tab" data-sculpture="planting">03 Plant</button>
+              <button type="button" class="hud-tab" data-sculpture="hand">04 Craft</button>
+              <button type="button" class="hud-tab" data-sculpture="backbone">05 Spine</button>
             </div>
             <label class="bloom-slider-wrap">
               <span class="mono-tag" id="js-bloom-stage-text">LIFE: DORMANT (22%)</span>
@@ -185,24 +189,25 @@
         </div>
       </div>
 
-      <!-- Editorial Intro -->
-      <div class="pb st js-iv">
+      <!-- Chapter II: Passing the Seed (Narrative Bridge) -->
+      <section class="pb st js-iv" id="story-passing">
         <div class="intro-wrap">
+          <span class="mono-tag story-kicker">CHAPTER II / PASSING THE SEED</span>
           <p class="intro serif js-iv">
-            Instead of boring survey forms, shape your next open-source website, app, or system through a live creative conversation.
+            One person shares a spark of an idea — another catches it, shapes it, and brings dormant stone to life.
           </p>
           <p class="intro-sub js-iv">
-            Pick chips, describe the problem, tune the architecture, and generate an open-source blueprint ready for GitHub &amp; LinkedIn collaboration.
+            Instead of boring survey forms, plant your requirements interactively below and watch the open-source ecosystem bloom from mind to hand to shared backbone.
           </p>
         </div>
-      </div>
+      </section>
 
-      <!-- Inline Interactive Conversational Studio Section -->
+      <!-- Chapter III: Planting the Blueprint (Inline Conversational Studio) -->
       <section class="studio-section st" id="studio-inline" aria-labelledby="studio-heading">
         <div class="section-meta body js-iv">
           <div class="hr"><div></div></div>
           <div class="meta-row">
-            <span class="mono-tag">01 / INTERACTIVE REQUIREMENT STUDIO</span>
+            <span class="mono-tag">CHAPTER III / PLANTING THE BLUEPRINT</span>
             <button type="button" class="link-inline" data-route="studio">OPEN FULLSCREEN STUDIO -&gt;</button>
           </div>
         </div>
@@ -253,12 +258,12 @@
         </div>
       </section>
 
-      <!-- Garden Eight Style Infinite Marquee Showcase with Bevel Capsules -->
+      <!-- Chapter IV: Growing by Hand (Infinite Marquee Showcase) -->
       <section class="marquee-section st" aria-labelledby="marquee-heading">
         <div class="section-meta body js-iv">
           <div class="hr"><div></div></div>
           <div class="meta-row">
-            <span class="mono-tag" id="marquee-heading">02 / CLICK ANY ARCHETYPE TO REMIX IN STUDIO</span>
+            <span class="mono-tag" id="marquee-heading">CHAPTER IV / GROWING BY HAND — CLICK TO REMIX</span>
             <a href="#blueprints" data-route="blueprints" class="link-inline">ALL BLUEPRINTS -&gt;</a>
           </div>
         </div>
@@ -273,7 +278,7 @@
         <div class="pf-card">
           <div class="pf-body body">
             <div class="pf-top-row">
-              <span class="mono-tag">03 / BUILD IN PUBLIC</span>
+              <span class="mono-tag">CHAPTER V / THE OPEN-SOURCE BACKBONE</span>
               <button type="button" class="ui-btn-ghost" id="js-scroll-top">TOP</button>
             </div>
 

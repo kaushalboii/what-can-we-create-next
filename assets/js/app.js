@@ -24,6 +24,7 @@ function runIntroCurtain() {
   window.setTimeout(() => html.classList.add('is-loading-b'), 320);
   window.setTimeout(() => {
     html.classList.remove('is-loading-a');
+    document.querySelectorAll('#home-hero .js-iv').forEach((el) => el.classList.add('is-visible'));
     initReveals();
   }, 950);
 }
@@ -39,10 +40,11 @@ function initReveals() {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-visible');
+        entry.target.querySelectorAll('.js-iv').forEach((child) => child.classList.add('is-visible'));
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
 
   targets.forEach((el) => observer.observe(el));
 }
@@ -139,7 +141,17 @@ function bootstrap() {
   runIntroCurtain();
 
   const canvas = document.getElementById('js-back');
-  const bgScene = new BackgroundScene(canvas);
+  const chapterTabs = document.querySelectorAll('.hud-tab[data-sculpture]');
+  let isAutoMode = true;
+
+  const bgScene = new BackgroundScene(canvas, {
+    onChapterChange: (chapter) => {
+      if (!isAutoMode) return;
+      chapterTabs.forEach((t) => {
+        t.classList.toggle('is-active', t.dataset.sculpture === 'auto' || t.dataset.sculpture === chapter);
+      });
+    }
+  });
   const updateScroll = initScrollEffects(bgScene);
 
   // Bloom HUD & Sculpture Switcher
@@ -170,12 +182,13 @@ function bootstrap() {
     });
   }
 
-  document.querySelectorAll('.hud-tab[data-sculpture]').forEach((tab) => {
+  chapterTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      document.querySelectorAll('.hud-tab[data-sculpture]').forEach((t) => t.classList.remove('is-active'));
-      tab.classList.add('is-active');
       const mode = tab.dataset.sculpture;
-      bgScene.setSculptureMode(mode === 'auto' ? null : mode);
+      isAutoMode = mode === 'auto';
+      chapterTabs.forEach((t) => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      bgScene.setSculptureMode(isAutoMode ? null : mode);
     });
   });
 
