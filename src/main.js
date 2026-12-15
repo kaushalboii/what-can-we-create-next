@@ -5,7 +5,7 @@
 
 import { CONFIG } from './config.js';
 import { runOrbitalPreloader } from './components/Preloader.js';
-import { ParticleScene } from './components/ParticleScene.js';
+import { SculptureScene } from './components/SculptureScene.js';
 import { initCustomCursor } from './components/CustomCursor.js';
 import { initParticleDisintegrate } from './components/ParticleDisintegrate.js';
 import { initFilmGrain } from './components/FilmGrain.js';
@@ -34,7 +34,7 @@ function bootstrap() {
   const stageTabs = document.querySelectorAll('.hud-tab[data-stage]');
   let isAutoStage = true;
 
-  const particleScene = new ParticleScene(canvas, {
+  const particleScene = new SculptureScene(canvas, {
     onStageChange: (bucket) => {
       if (!isAutoStage) return;
       stageTabs.forEach((tab) => {
@@ -42,9 +42,6 @@ function bootstrap() {
       });
     }
   });
-
-  const frameTarget = document.getElementById('js-contact-frame-target');
-  particleScene.bindFrameTarget(frameTarget);
 
   const progressCircle = document.getElementById('js-scroll-progress');
   const scrollBtn = document.getElementById('js-scroll-btn');
@@ -88,9 +85,9 @@ function bootstrap() {
     particleScene.setBloom(v);
     const pct = Math.round(v * 100);
     if (bloomSlider) bloomSlider.value = String(pct);
-    const stageName = pct < 25 ? 'DORMANT' : pct < 55 ? 'SPROUTING' : pct < 85 ? 'CANOPY' : 'FULL GROWTH';
-    if (bloomStageText) bloomStageText.textContent = `GROWTH: ${stageName} (${pct}%)`;
-    if (bloomBtnLabel) bloomBtnLabel.textContent = pct >= 90 ? 'Reset to Soil' : 'Grow Living Canopy ->';
+    const stageName = pct < 25 ? 'BUD' : pct < 55 ? 'UNFOLDING' : pct < 85 ? 'OPENING' : 'FULL BLOOM';
+    if (bloomStageText) bloomStageText.textContent = `BLOOM: ${stageName} (${pct}%)`;
+    if (bloomBtnLabel) bloomBtnLabel.textContent = pct >= 90 ? 'Close Origami Bud' : 'Unfold 3D Blossom ->';
   };
 
   if (bloomSlider) bloomSlider.addEventListener('input', () => applyBloom(Number(bloomSlider.value) / 100));
