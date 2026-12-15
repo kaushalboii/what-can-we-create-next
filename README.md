@@ -1,21 +1,59 @@
-# What Can We Build Next? — Interactive Studio (Base Recreation)
+# What Can We Build Next?
 
-**Live GitHub Pages:** [https://kaushalboii.github.io/what-can-we-create-next/](https://kaushalboii.github.io/what-can-we-create-next/)
+> **An interactive WebGL open-source idea studio built to share on LinkedIn, X, and developer communities — replacing boring survey forms with a kinetic, conversational blueprint builder.**
 
-This repository currently contains a faithful interactive WebGL & editorial UI recreation of the `garden-eight.com` experience (animations, 3D WebGL scene, typography, smooth scroll progress ring, bevel cursor, pickup marquee, dark rounded-top footer, subpages, and Hachi conversational AI interface), built cleanly in zero-build static ES Modules so it can be customized into the open-source LinkedIn idea & requirement studio.
+**Live Studio:** [https://kaushalboii.github.io/what-can-we-create-next/](https://kaushalboii.github.io/what-can-we-create-next/)
 
 ---
 
-## Recreated Features & Interactions
+## Why This Exists
 
-- **Loading Curtain (`Garden Zero` -> `Garden Eight`)**: Masked vertical word-flip intro transitioning cleanly into the fixed editorial header.
-- **Kinetic Typography (`clip-y`) & Smooth Progress Ring**: Masked `translate3d(0, 140%, 0) rotate(1deg)` text reveals, horizontal desktop navigation (`Cases`, `About`, `Archives`, `Contact`, `AI`) + mobile overlay menu, and bilingual **`EN` / `JA`** switching.
-- **Pickup Cases Marquee**: Infinite scrolling display titles (`Takamitsu Motoyoshi`, `Phil Studio`, `Anai Wood`, etc.) with embedded bevel pill capsules (`.thumb`) and custom circular bevel arrow cursor (`[data-cursor-type="view"]`).
-- **3D WebGL Scenes (`Three.js` + 2D Fallback)**:
-  - Floating faceted sculptural totems & `nuts-half` particles.
-  - **Studio Diorama (`homeFooterGroup`)** inside the dark rounded-top footer (`border-top-radius: 6.25vw`) with automatic light/dark theme inversion (`data-bg="white"` <-> `data-bg="black"`).
-  - **Interactive Team Animal Totems** on `#about` (`Lizard`, `Rabbit`, `Raccoon`, `Cat`, `Fox`, `Goat`, `Koala`, `Hachi`).
-- **Full Subpage Suite**: `#home`, `#cases`, `#cases/<slug>`, `#about`, `#archives`, `#contact` (with live Tokyo JST clock & 3-line mail copy morph), `#ai` (Hachi glassmorphic chat + quick-pick FAQ pills + interactive `{{TOKEN}}` chips), and `#faq`.
+Traditional feedback and requirement surveys (Google Forms, Typeform clones) have low completion rates when shared on LinkedIn or developer socials. **What Can We Build Next?** turns requirement gathering into an editorial, tactile 3D web experience:
+
+- **Conversational Intake Studio** — Visitors click expressive prompt chips or type naturally across 6 quick stages (`Category` -> `Problem` -> `Capabilities/Vibe` -> `Must-Have Requirements` -> `Scope & License` -> `Attribution`).
+- **Real-Time Blueprint Generator** — Assembles an architectural specification live in the sidebar (and in fullscreen `#studio` mode), complete with suggested stack and open-source license.
+- **Refractive 3D Three.js Backdrop + Custom `.glb` Ready** — Uses Three.js `RoomEnvironment` + `MeshPhysicalMaterial` (`transmission`, `iridescence`, `clearcoat`) for a studio-lit refractive crystal sculpture out of the box, AND includes built-in `GLTFLoader` + `DRACOLoader` support if you want to drop in your own `.glb` model via `CONFIG.customGlbUrl` in `assets/js/config.js`.
+- **Kinetic Editorial UI** — Warm bone (`#dbd6d0`), obsidian ink (`#1e1f1f`), and coral-vermilion (`#dc5648`) palette, `Build Zero` -> `Build Next` intro curtain, masked `clip-y` typography reveals, infinite seed marquee rows with bevel `.thumb` capsules, rounded-top dark footer (`6.25vw`), magnetic bevel cursor, and circular scroll-progress indicator.
+- **Zero-Backend Native Submission** — Works out-of-the-box on **GitHub Pages** with pre-filled GitHub Issue creation, `.md` / `.json` blueprint downloads, clipboard Markdown copy, LinkedIn sharing, and optional HTTPS webhook support.
+
+---
+
+## Adding Your Own `.glb` 3D Model (Optional)
+
+By default, the site renders a procedural refractive Three.js crystal sculpture (`webgl-scene.js`). To use your own `.glb` model:
+1. Export a Draco-compressed `.glb` (recommended `< 2 MB`, centered at origin) from Blender, Spline, or Meshy into `assets/models/hero.glb`.
+2. Set `customGlbUrl: './assets/models/hero.glb'` in `assets/js/config.js`.
+3. Push to `main` — GitHub Pages automatically serves it with `GLTFLoader` + `DRACOLoader`.
+
+---
+
+## Project Structure
+
+```text
+what-can-we-create-next/
+├── index.html                          # Semantic SPA shell, CSP, Open Graph / LinkedIn meta
+├── assets/
+│   ├── css/main.css                    # Editorial design system, glassmorphism, animations
+│   ├── js/
+│   │   ├── app.js                      # Hash router, intro curtain, reveals, magnetic cursor
+│   │   ├── config.js                   # Public repo, customGlbUrl, webhook, & input limits
+│   │   ├── webgl-scene.js              # Three.js refractive sculpture + GLTFLoader/Draco
+│   │   ├── survey-engine.js            # 6-step conversational studio & blueprint exporter
+│   │   └── blueprints.js               # Seed archetypes + live GitHub Issues community loader
+│   └── svg/
+│       ├── favicon.svg                 # Brand vector icon
+│       └── og-preview.svg              # Social preview banner
+├── .github/
+│   ├── ISSUE_TEMPLATE/idea-submission.yml
+│   └── workflows/deploy-pages.yml      # Automated GitHub Pages deployment (SHA-256 compatible)
+├── .well-known/security.txt            # RFC 9116 security contact file
+├── COPYRIGHT.md                        # Copyright & third-party license attributions
+├── CONTRIBUTING.md                     # How to pitch ideas or contribute code
+├── CODE_OF_CONDUCT.md                  # Community guidelines
+├── LICENSE                             # MIT License
+├── SECURITY.md                         # Security architecture & vulnerability disclosure
+└── README.md
+```
 
 ---
 
@@ -29,8 +67,8 @@ python -m http.server 8080
 
 ---
 
-## Security, License & Copyright
+## Security, Copyright & License
 
-- **Security:** Strict Content Security Policy (`index.html`), `textContent`-only DOM rendering (no `innerHTML` on user/API inputs), [`.well-known/security.txt`](./.well-known/security.txt), and [`SECURITY.md`](./SECURITY.md).
-- **License:** [`LICENSE`](./LICENSE) (MIT License).
-- **Copyright & Attributions:** [`COPYRIGHT.md`](./COPYRIGHT.md) — all 3D geometries, stylesheets, and application code are original implementations without redistributing third-party proprietary fonts, binaries, or client media.
+- **Security:** Strict Content Security Policy (`index.html`), `textContent`-only DOM rendering (no `innerHTML` on user/API data), zero client-side secrets, [`SECURITY.md`](./SECURITY.md), and [`.well-known/security.txt`](./.well-known/security.txt).
+- **License:** [MIT License](./LICENSE).
+- **Copyright:** [`COPYRIGHT.md`](./COPYRIGHT.md) — Copyright &copy; 2026 M Kaushal Maran (`kaushalboii`) and contributors.
