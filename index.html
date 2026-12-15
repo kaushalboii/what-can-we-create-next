@@ -1,436 +1,565 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-desktop is-loading-a">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://formspree.io https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io https://api.web3forms.com;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self';" />
 
-  <title>What Can We Build Next? — Interactive Open-Source Idea Studio</title>
-  <meta name="description" content="Skip boring survey forms. Co-design and pitch open-source websites, apps, and systems in an interactive WebGL studio." />
-  <meta name="author" content="Kaushal & Open-Source Contributors" />
+  <title>Garden Eight — Recreation</title>
+  <meta name="description" content="Garden Eight is a Tokyo-based digital design studio focusing on website design and development, assisting companies and brands with their digital communication." />
   <meta name="theme-color" content="#dbd6d0" />
 
-  <!-- LinkedIn / Open Graph Meta -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="What Can We Build Next? — Interactive Open-Source Idea Studio" />
-  <meta property="og:description" content="Got an idea for an open-source website, app, or system? Shape your requirements interactively instead of filling out a boring form." />
-  <meta property="og:url" content="https://kaushalboii.github.io/what-can-we-create-next/" />
-  <meta property="og:image" content="https://kaushalboii.github.io/what-can-we-create-next/assets/svg/og-preview.svg" />
-  <meta property="og:site_name" content="Build Next Studio" />
-
-  <!-- Twitter / X Meta -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="What Can We Build Next? — Open-Source Idea Studio" />
-  <meta name="twitter:description" content="Interactive WebGL requirement studio for open-source websites, apps, and systems." />
-  <meta name="twitter:image" content="https://kaushalboii.github.io/what-can-we-create-next/assets/svg/og-preview.svg" />
+  <meta property="og:title" content="Garden Eight — Interactive Studio Recreation" />
+  <meta property="og:description" content="We are a digital design studio based in Tokyo. What can we make next." />
+  <meta property="og:image" content="./assets/svg/og-preview.svg" />
 
   <link rel="icon" type="image/svg+xml" href="./assets/svg/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@200;300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@200;300;400;500&family=Noto+Sans+JP:wght@200;300;400&family=Space+Mono:wght@400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/main.css" />
 </head>
-<body data-bg="white" data-view="home" data-menu-opened="false" class="is-loading">
-  <!-- SVG Sprite Icons -->
+<body data-bg="white" data-current-name="home" data-menu-opened="false" data-cursor-type="default">
+  <!-- SVG Sprite Icons (matching Garden Eight symbols) -->
   <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+    <symbol id="i-start" viewBox="0 0 53.84 53.72">
+      <path d="M48.43,25.65a1.21,1.21,0,0,1,0,2.41q-18.27,2-20.3,20.3a1.21,1.21,0,0,1-2.41,0q-2-18.27-20.3-20.3a1.21,1.21,0,0,1,0-2.41q18.27-2,20.3-20.3a1.21,1.21,0,0,1,2.41,0Q30.16,23.62,48.43,25.65Z" />
+    </symbol>
     <symbol id="i-arrow" viewBox="0 0 100 100">
       <path d="M71.29,50.06C62.62,43.34,66,53.32,55.73,70l-4.27,7.19V68c0-8.51-.41-47.13,7.45-50.87v-.5H41.09v.5C49,20.82,48.54,59.44,48.54,68v9.21L44.27,70C34,53.32,37.38,43.34,28.71,50.06L20.4,56l.28.41c8.19-2,15.43,8.34,21.19,15.31l7.52,10.86h0l.61.89.61-.89h0l7.52-10.86c5.76-7,13-17.33,21.19-15.31L79.6,56Z" />
-    </symbol>
-    <symbol id="i-spark" viewBox="0 0 54 54">
-      <path d="M48.43,25.65a1.21,1.21,0,0,1,0,2.41q-18.27,2-20.3,20.3a1.21,1.21,0,0,1-2.41,0q-2-18.27-20.3-20.3a1.21,1.21,0,0,1,0-2.41q18.27-2,20.3-20.3a1.21,1.21,0,0,1,2.41,0Q30.16,23.62,48.43,25.65Z" />
     </symbol>
     <symbol id="i-circle" viewBox="0 0 100 100">
       <circle cx="50" cy="50" r="50" />
     </symbol>
   </svg>
 
-  <!-- Fixed Editorial Header -->
-  <header class="hd" role="banner">
-    <a href="#home" data-route="home" class="ui-name" aria-label="Build Next Home">
-      <span class="logo-txt f-logo">
-        <span class="o"><span class="t">Build</span></span>
-        <span class="o"><span class="t accent-word" id="js-brand-word">Next</span></span>
+  <!-- Loading Curtain ("Garden Zero" -> "Garden Eight") -->
+  <div class="loading-curtain" id="js-loading-curtain" aria-hidden="true">
+    <div class="loading-text f-logo">
+      <span class="o"><span class="t">Garden</span></span>
+      <span class="o loading-flip">
+        <span class="t flip-zero" id="js-flip-zero">Zero</span>
+        <span class="t flip-eight" id="js-flip-eight">Eight</span>
       </span>
-    </a>
-
-    <div class="hd-status" aria-live="polite">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span class="mono-tag">OPEN-SOURCE LAB / 2026</span>
-    </div>
-
-    <button type="button" class="ui-menu" id="js-menu-toggle" aria-expanded="false" aria-controls="js-nav-overlay" aria-label="Toggle navigation menu">
-      <span class="ui-menu-track">
-        <span class="y">CLOSE</span>
-        <span class="y">MENU</span>
-      </span>
-    </button>
-  </header>
-
-  <!-- Full-Screen Kinetic Navigation Overlay -->
-  <div class="ui-navi-wrap" id="js-nav-overlay" aria-hidden="true">
-    <div class="ui-navi-bg"></div>
-    <div class="ui-navi-body">
-      <nav aria-label="Primary Navigation" class="ui-navi">
-        <ul>
-          <li>
-            <a href="#home" data-route="home" class="navi-link">
-              <span class="navi-num">01</span>
-              <span class="navi-label">Home</span>
-              <span class="navi-sub">Interactive Overview</span>
-            </a>
-          </li>
-          <li>
-            <a href="#studio" data-route="studio" class="navi-link">
-              <span class="navi-num">02</span>
-              <span class="navi-label">Idea Studio</span>
-              <span class="navi-sub">Conversational Survey</span>
-            </a>
-          </li>
-          <li>
-            <a href="#blueprints" data-route="blueprints" class="navi-link">
-              <span class="navi-num">03</span>
-              <span class="navi-label">Blueprints</span>
-              <span class="navi-sub">Seeds &amp; Community Ideas</span>
-            </a>
-          </li>
-          <li>
-            <a href="#about" data-route="about" class="navi-link">
-              <span class="navi-num">04</span>
-              <span class="navi-label">About</span>
-              <span class="navi-sub">How We Build In Public</span>
-            </a>
-          </li>
-          <li>
-            <a href="#legal" data-route="legal" class="navi-link">
-              <span class="navi-num">05</span>
-              <span class="navi-label">Security &amp; License</span>
-              <span class="navi-sub">MIT, Copyright &amp; Privacy</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <div class="ui-navi-footer">
-        <div class="navi-meta">
-          <span class="mono-tag">SHARE ON LINKEDIN &amp; CO-BUILD IN OPEN SOURCE</span>
-        </div>
-        <div class="navi-links">
-          <a href="https://github.com/kaushalboii/what-can-we-create-next" target="_blank" rel="noopener noreferrer">GITHUB</a>
-          <a href="#legal" data-route="legal">SECURITY</a>
-          <a href="#legal" data-route="legal">MIT LICENSE</a>
-        </div>
-      </div>
     </div>
   </div>
 
-  <!-- Full-Bleed WebGL 3D Canvas -->
-  <canvas id="js-back" class="webgl-canvas" aria-hidden="true"></canvas>
+  <div id="__app" class="s-wrapper">
+    <!-- Fixed Header (Hd) -->
+    <header class="Hd">
+      <a href="#home" data-to="home" class="h1-text ui-name ui-fixed clip-y js-iv" data-shown="1">
+        <span class="ui-name-body r">
+          <span class="flex">
+            <span class="logo-txt f-logo">
+              <span class="o"><span class="t">Garden</span></span>
+              <span class="o"><span class="t">Eight</span></span>
+            </span>
+          </span>
+        </span>
+      </a>
 
-  <!-- Main SPA Views -->
-  <main id="js-main" class="sc-main">
-    <!-- ==================== VIEW: HOME ==================== -->
-    <section data-page="home" class="page-view is-active">
-      <!-- Hero Stage -->
-      <div class="ph st js-iv" id="home-hero">
-        <div class="ph-lead clip-y js-iv">
-          <p class="f-s">
-            <span class="o"><span class="t">An interactive open-source lab</span></span>
-            <span class="o"><span class="t">collecting ideas from LinkedIn &amp; beyond</span></span>
-          </p>
-        </div>
+      <!-- Desktop Horizontal Nav + Mobile Full-Screen Nav Overlay -->
+      <button type="button" class="ui-menu ui-navi-r ui-fixed" id="js-menu-toggle" aria-expanded="false" aria-label="Toggle Menu">
+        <span class="o">
+          <span class="ui-link t">
+            <span class="title">
+              <span class="y">CLOSE</span>
+              <span class="y">MENU</span>
+            </span>
+          </span>
+        </span>
+      </button>
 
-        <div class="ph-body">
-          <h1 class="site-title serif" aria-label="What can we build next">
-            <span class="clip-line"><span class="w js-iv">What</span></span>
-            <span class="clip-line"><span class="w js-iv">can</span> <span class="w js-iv">we</span></span>
-            <span class="clip-line"><span class="w italic-accent js-iv">build</span></span>
-            <span class="clip-line"><span class="w js-iv">next</span></span>
-          </h1>
-          <div class="hero-actions js-iv">
-            <a href="#studio-inline" class="pill-btn primary" id="js-jump-studio" data-cursor="START">
-              <span>Start Interactive Pitch</span>
-              <span class="ball" aria-hidden="true"></span>
-            </a>
-            <a href="#blueprints" data-route="blueprints" class="pill-btn ghost" data-cursor="VIEW">
-              <span>Explore Seed Ideas</span>
-            </a>
+      <div class="ui-navi-wrap" id="js-navi-wrap">
+        <div class="in">
+          <div class="ui-navi-bg"></div>
+          <div class="ui-navi-body">
+            <div class="ui-navi ui-fixed">
+              <nav aria-label="Primary Navigation">
+                <ul>
+                  <li class="show-m">
+                    <a href="#home" data-to="home" class="a">
+                      <span class="in flex"><span class="r o"><span class="t">Home</span><span class="b"></span></span></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#cases" data-to="cases" class="a">
+                      <span class="in flex"><span class="r o txt"><span class="t">Cases</span><span class="b"></span></span></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#about" data-to="about" class="a">
+                      <span class="in flex"><span class="r o"><span class="t">About</span><span class="b"></span></span></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#archives" data-to="archives" class="a">
+                      <span class="in flex"><span class="r o txt"><span class="t">Archives</span><span class="b"></span></span></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#contact" data-to="contact" class="a">
+                      <span class="in flex"><span class="r o"><span class="t">Contact</span><span class="b"></span></span></span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#ai" data-to="ai" class="a">
+                      <span class="in flex"><span class="r o"><span class="t">AI</span><span class="b"></span></span></span>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+          <div class="ui-navi-footer">
+            <div class="ui-navi-r ui-lang ui-fixed">
+              <button type="button" class="a lang-btn" id="js-lang-toggle" aria-label="Switch Language">
+                <span class="flex"><span class="r o"><span class="t nowrap" id="js-lang-label">JA</span><span class="b"></span></span></span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
+    </header>
 
-      <!-- Editorial Intro -->
-      <div class="pb st js-iv">
-        <div class="intro-wrap">
-          <p class="intro serif js-iv">
-            Instead of boring survey forms, shape your next open-source website, app, or system through a live creative conversation.
-          </p>
-          <p class="intro-sub js-iv">
-            Pick chips, describe the problem, tune the architecture, and generate an open-source blueprint ready for GitHub &amp; LinkedIn collaboration.
-          </p>
-        </div>
-      </div>
+    <!-- Full-Bleed WebGL 3D Canvas -->
+    <canvas id="js-back" class="js-canvas" aria-hidden="true"></canvas>
 
-      <!-- Inline Interactive Conversational Studio Section -->
-      <section class="studio-section st" id="studio-inline" aria-labelledby="studio-heading">
-        <div class="section-meta body js-iv">
-          <div class="hr"><div></div></div>
-          <div class="meta-row">
-            <span class="mono-tag">01 / INTERACTIVE REQUIREMENT STUDIO</span>
-            <button type="button" class="link-inline" data-route="studio">OPEN FULLSCREEN STUDIO -&gt;</button>
-          </div>
-        </div>
+    <!-- Smooth Scroller Container -->
+    <div class="Sw s-scroller" id="js-scroller">
+      <div class="Sc s-container" id="js-scroll-container">
+        <main class="Pc s-body" id="js-main">
 
-        <div class="studio-grid body">
-          <div class="studio-left">
-            <h2 id="studio-heading" class="h2 serif js-iv">
-              Tell us what should <span class="italic-accent">exist</span> next.
-            </h2>
-            <p class="studio-desc js-iv">
-              Every answer updates the live project blueprint and ripples through the 3D WebGL space. Zero tracking cookies, zero forced sign-up.
-            </p>
-            <div class="studio-stats js-iv">
-              <div class="stat-pill">
-                <span class="stat-label">MODE</span>
-                <span class="stat-val" id="js-inline-step-label">STEP 1 OF 6</span>
-              </div>
-              <div class="stat-pill">
-                <span class="stat-label">LICENSE</span>
-                <span class="stat-val">MIT / OPEN</span>
-              </div>
-              <div class="stat-pill">
-                <span class="stat-label">STORAGE</span>
-                <span class="stat-val">LOCAL DRAFT + GH</span>
-              </div>
-            </div>
-
-            <!-- Live Preview Blueprint Mini-Card -->
-            <aside class="blueprint-mini glass-card js-iv" aria-label="Live Blueprint Summary">
-              <div class="bp-head">
-                <span class="mono-tag">LIVE BLUEPRINT SPEC</span>
-                <span class="bp-badge" id="js-mini-category">UNASSIGNED</span>
-              </div>
-              <h3 class="bp-title" id="js-mini-title">Untitled Open-Source Concept</h3>
-              <p class="bp-summary" id="js-mini-problem">Answer the prompts in the studio to watch your specification assemble in real time.</p>
-              <div class="bp-tags" id="js-mini-tags"></div>
-              <div class="bp-footer">
-                <span class="mono-tag" id="js-mini-scope">SCOPE: TBD</span>
-                <button type="button" class="mini-reset" id="js-reset-draft">Reset Draft</button>
-              </div>
-            </aside>
-          </div>
-
-          <!-- Conversational Chat Mount -->
-          <div class="studio-right">
-            <div class="chat-shell glass-card" id="js-chat-mount-home"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Garden Eight Style Marquee Showcase ("Open-Source Seeds") -->
-      <section class="marquee-section st" aria-labelledby="marquee-heading">
-        <div class="section-meta body js-iv">
-          <div class="hr"><div></div></div>
-          <div class="meta-row">
-            <span class="mono-tag" id="marquee-heading">02 / CLICK ANY ARCHETYPE TO REMIX IN STUDIO</span>
-            <a href="#blueprints" data-route="blueprints" class="link-inline">ALL BLUEPRINTS -&gt;</a>
-          </div>
-        </div>
-
-        <div class="pickup-wrap" id="js-marquee-list">
-          <!-- Populated dynamically from blueprints.js -->
-        </div>
-      </section>
-
-      <!-- Dark Contrast Manifesto Footer (data-bg="black") -->
-      <footer class="pf st" data-bg-trigger="black">
-        <div class="pf-body body">
-          <div class="pf-top-row">
-            <span class="mono-tag">03 / BUILD IN PUBLIC</span>
-            <button type="button" class="ui-btn-ghost" id="js-scroll-top">TOP</button>
-          </div>
-
-          <div class="pf-manifesto js-iv">
-            <h2 class="h1-footer serif">
-              Curious minds <span class="italic-accent">ship</span> open tools.
-            </h2>
-          </div>
-
-          <div class="pf-cols">
-            <div class="pf-col">
-              <p class="pf-lead">
-                Our goal is simple: skip static Google Forms and co-design websites, developer apps, and intelligent systems transparently with contributors from LinkedIn, GitHub, and X.
-              </p>
-              <div class="pf-actions">
-                <a href="#about" data-route="about" class="ui-link-ball">
-                  <span>ABOUT THE LAB</span>
-                  <span class="ball" aria-hidden="true"></span>
-                </a>
-                <a href="#legal" data-route="legal" class="ui-link-ball">
-                  <span>SECURITY &amp; LICENSE</span>
-                  <span class="ball" aria-hidden="true"></span>
-                </a>
-              </div>
-            </div>
-
-            <div class="pf-col pf-meta-grid">
-              <div class="meta-block">
-                <span class="mono-tag">SHARE THIS STUDIO</span>
-                <div class="share-row">
-                  <button type="button" class="share-chip" data-share="linkedin">LinkedIn</button>
-                  <button type="button" class="share-chip" data-share="x">X / Twitter</button>
-                  <button type="button" class="share-chip" id="js-copy-link">Copy URL</button>
+          <!-- ==================== VIEW: HOME ==================== -->
+          <div data-page-name="home" class="route-view is-active">
+            <!-- Hero (Ph) -->
+            <section class="Ph St js-iv">
+              <div class="description lead f-logo op clip-y js-iv">
+                <div class="f-s">
+                  <div class="o"><div class="t" data-i18n="heroLead1">We are a digital design studio</div></div>
+                  <div class="o"><div class="t" data-i18n="heroLead2">based in Tokyo</div></div>
                 </div>
               </div>
-              <div class="meta-block">
-                <span class="mono-tag">REPOSITORY &amp; GOVERNANCE</span>
-                <ul class="footer-links">
-                  <li><a href="https://github.com/kaushalboii/what-can-we-create-next" target="_blank" rel="noopener noreferrer">GitHub Repo</a></li>
-                  <li><a href="https://github.com/kaushalboii/what-can-we-create-next/issues" target="_blank" rel="noopener noreferrer">Open Idea Issues</a></li>
-                  <li><a href="#legal" data-route="legal">MIT License &amp; Copyright</a></li>
-                  <li><a href="#legal" data-route="legal">Security Policy</a></li>
-                </ul>
+              <div class="body Ph-body">
+                <div class="site-title js-iv">
+                  <h1 class="h1" aria-label="What can we make next">
+                    <span class="page-title words serif clip-y js-iv">
+                      <span class="p o"><span class="w t">What</span></span>
+                      <span class="p o"><span class="w t">can</span> <span class="w t">we</span></span>
+                      <span class="p o"><span class="w t">make</span></span>
+                      <span class="p o"><span class="w t">next</span></span>
+                    </span>
+                  </h1>
+                </div>
               </div>
-            </div>
+            </section>
+
+            <!-- Intro + Pickup Marquee (Pb) -->
+            <section class="Pb St js-iv">
+              <div class="body">
+                <div class="intro clip-y auto js-iv">
+                  <div class="p o"><div class="t" data-i18n="intro1">We approach every projects with</div></div>
+                  <div class="p o"><div class="t" data-i18n="intro2">wonder fueled by a boundless</div></div>
+                  <div class="p o"><div class="t" data-i18n="intro3">spirit of inquisitiveness.</div></div>
+                </div>
+              </div>
+
+              <div class="St-wrap">
+                <div class="St-body pickup-wrap">
+                  <div class="pickup">
+                    <div class="pickup-ul" id="js-pickup-marquee" data-cursor-type="view">
+                      <!-- Populated by app.js with Garden Eight's pickup marquee rows + bevel .thumb capsules -->
+                    </div>
+                  </div>
+                </div>
+
+                <div class="St-footer">
+                  <div class="body">
+                    <div class="hr js-iv"><div></div></div>
+                    <a href="#cases" data-to="cases" class="a clip-y js-iv ui-link-hn">
+                      <span class="in flex">
+                        <span class="r o txt">
+                          <span class="t" data-i18n="viewCases">View Cases</span>
+                          <span class="b"></span>
+                        </span>
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Rounded-Top Dark Footer (Pf) -->
+            <section data-bg="black" data-section-col="footer" class="Pf r St js-sc js-iv" id="js-home-footer">
+              <div class="Pf-bg-card" data-radius-rt="1" data-radius-lt="1">
+                <div class="Pf-inner">
+                  <div class="body">
+                    <div class="Pf-body">
+                      <div class="ui-top tx-r lh-r">
+                        <button type="button" class="ui-btn f-s js-scroll-top" data-btn-type="ghost">
+                          <span class="flex"><span class="o"><span class="t">TOP</span></span></span>
+                          <span class="bg"></span>
+                          <span class="bd"></span>
+                        </button>
+                      </div>
+
+                      <!-- Interactive 3D Diorama Window (homeFooterGroup) -->
+                      <div class="a-mask">
+                        <a href="#about" data-to="about" class="home-diorama-link" data-cursor-type="view" aria-label="About Garden Eight">
+                          <div class="diorama-overlay">
+                            <span class="mono-pill">3D STUDIO DIORAMA / EXPLORE ABOUT</span>
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="Pf-footer">
+                    <div class="body">
+                      <div class="col-wrap">
+                        <div class="col"></div>
+                        <div class="col">
+                          <div class="editor js-iv">
+                            <p class="j" data-i18n="footerGoal">Our goal has always been to make a great website in a playful, yet humble way. We are driven by a willing mind and a sincere attitude to make cool things.</p>
+                          </div>
+                          <a href="#about" data-to="about" class="a clip-y ui-link-wrap ui-link-bl js-iv">
+                            <span class="in">
+                              <span class="r o">
+                                <span class="t">
+                                  <span class="ui-link">
+                                    <span class="title" data-i18n="aboutUs">ABOUT US</span>
+                                    <span class="ball"></span>
+                                  </span>
+                                </span>
+                                <span class="b"></span>
+                              </span>
+                            </span>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="hr js-iv"><div></div></div>
+                    </div>
+                  </div>
+
+                  <!-- Sitemap Footer Bar (Sm) -->
+                  <div class="Sm-mount" data-sm-mount></div>
+                </div>
+              </div>
+            </section>
           </div>
 
-          <div class="hr light"><div></div></div>
-
-          <div class="sm-bar">
-            <div class="sm-brand serif">Build Next</div>
-            <div class="sm-copy mono-tag">&copy; 2026 KAUSHAL / WHAT CAN WE BUILD NEXT — MIT LICENSED OPEN SOURCE</div>
-            <div class="sm-badges">
-              <a href="#legal" data-route="legal">SECURITY.TXT</a>
-              <a href="#legal" data-route="legal">PRIVACY</a>
-            </div>
+          <!-- ==================== VIEW: CASES ==================== -->
+          <div data-page-name="cases" class="route-view" hidden>
+            <section class="St cases-page">
+              <div class="body cases-head">
+                <div class="f-s mono-sub clip-y js-iv"><div class="o"><div class="t">SELECTED WORKS (2020 — 2025)</div></div></div>
+                <div class="cases-filters" id="js-cases-filters">
+                  <button type="button" class="filter-chip is-active" data-cat="All">All</button>
+                  <button type="button" class="filter-chip" data-cat="Web Design">Web Design</button>
+                  <button type="button" class="filter-chip" data-cat="Development">Development</button>
+                </div>
+              </div>
+              <div class="cases-ul" id="js-cases-list" data-cursor-type="view"></div>
+            </section>
+            <section data-bg="black" class="Pf r St sub-footer">
+              <div class="Pf-bg-card" data-radius-rt="1" data-radius-lt="1">
+                <div class="Sm-mount" data-sm-mount></div>
+              </div>
+            </section>
           </div>
-        </div>
-      </footer>
-    </section>
 
-    <!-- ==================== VIEW: FULLSCREEN STUDIO ==================== -->
-    <section data-page="studio" class="page-view" hidden>
-      <div class="studio-fullscreen body">
-        <div class="studio-fs-header">
-          <div>
-            <span class="mono-tag">INTERACTIVE CONVERSATIONAL INTAKE</span>
-            <h1 class="h2 serif">Co-design your <span class="italic-accent">open-source</span> idea.</h1>
+          <!-- ==================== VIEW: CASE DETAIL ==================== -->
+          <div data-page-name="case-detail" class="route-view" hidden>
+            <section class="St case-detail-page" id="js-case-detail-mount"></section>
+            <section data-bg="black" class="Pf r St sub-footer">
+              <div class="Pf-bg-card" data-radius-rt="1" data-radius-lt="1">
+                <div class="Sm-mount" data-sm-mount></div>
+              </div>
+            </section>
           </div>
-          <a href="#home" data-route="home" class="pill-btn ghost">Back to Home</a>
-        </div>
-        <div class="studio-fs-grid">
-          <div class="chat-shell glass-card" id="js-chat-mount-full"></div>
-          <aside class="blueprint-full glass-card" id="js-blueprint-full"></aside>
-        </div>
-      </div>
-    </section>
 
-    <!-- ==================== VIEW: BLUEPRINTS ==================== -->
-    <section data-page="blueprints" class="page-view" hidden>
-      <div class="subpage body">
-        <div class="subpage-head">
-          <span class="mono-tag">COMMUNITY &amp; SEED ARCHETYPES</span>
-          <h1 class="h2 serif">Ideas waiting to be <span class="italic-accent">built</span>.</h1>
-          <p class="subpage-lead">
-            Live submissions from GitHub Issues combined with curated open-source seed prompts. Click any card to remix its architecture in the Interactive Studio.
-          </p>
-          <div class="filter-bar" id="js-blueprint-filters">
-            <button type="button" class="filter-pill is-active" data-filter="all">All</button>
-            <button type="button" class="filter-pill" data-filter="Website / Web App">Websites</button>
-            <button type="button" class="filter-pill" data-filter="Mobile / Cross-Platform App">Apps</button>
-            <button type="button" class="filter-pill" data-filter="System / Infrastructure">Systems</button>
-            <button type="button" class="filter-pill" data-filter="AI / Agent Tool">AI Tools</button>
+          <!-- ==================== VIEW: ABOUT ==================== -->
+          <div data-page-name="about" class="route-view" hidden>
+            <section class="St about-page">
+              <div class="Ph Ph-s r St js-iv">
+                <div class="body">
+                  <h2 class="page-h2 h2 page-title clip-y js-iv serif words">
+                    <span class="p o"><span class="w t">About</span></span>
+                    <span class="p o"><span class="w t">Garden</span></span>
+                    <span class="p o"><span class="w t">Eight</span></span>
+                  </h2>
+                </div>
+              </div>
+
+              <div class="body about-intro-grid">
+                <div class="about-8-stage" id="js-about-8-trigger">
+                  <div class="about-8-badge serif">8</div>
+                  <p class="f-s">INTERACTIVE 3D EMBLEM &amp; BOTANICAL STAGE</p>
+                </div>
+                <div class="about-copy">
+                  <p class="about-lead" data-i18n="aboutLead">Garden Eight is a Tokyo-based digital design studio focusing on website design and development, assisting companies and brands with their digital communication.</p>
+                  <p class="about-sub" data-i18n="aboutMission">We strive to create visually appealing websites that combine user experience and usability. Specializing in dynamic and interactive web content, we use technologies like WebGL to provide engaging experiences for users.</p>
+                </div>
+              </div>
+
+              <!-- Team with 3D Animal Totems -->
+              <div class="body team-section">
+                <div class="hr js-iv"><div></div></div>
+                <div class="section-label-row">
+                  <span class="f-s">TEAM &amp; ANIMAL TOTEMS (HOVER / CLICK TO INSPECT IN 3D)</span>
+                  <span class="f-s" id="js-active-animal-label">ACTIVE: LIZARD</span>
+                </div>
+                <div class="team-ul" id="js-team-grid"></div>
+              </div>
+
+              <!-- Awards Section -->
+              <div class="body awards-section">
+                <div class="hr js-iv"><div></div></div>
+                <div class="awards-head">
+                  <svg class="spr-star" viewBox="0 0 53.84 53.72"><use href="#i-spark" /></svg>
+                  <span class="f-s">AWARDS &amp; RECOGNITION</span>
+                </div>
+                <div class="table" id="js-awards-table"></div>
+              </div>
+
+              <!-- Office Section -->
+              <div class="body office-section">
+                <div class="hr js-iv"><div></div></div>
+                <div class="office-grid">
+                  <div>
+                    <div class="f-s">TOKYO STUDIO</div>
+                    <p class="office-addr">Kitazawa Takara Bld. 4F, 3-20-18 Kitazawa, Setagaya-ku, Tokyo 155-0031, Japan</p>
+                  </div>
+                  <div class="office-actions">
+                    <a href="https://maps.google.com/?q=3-20-18+Kitazawa+Setagaya-ku+Tokyo" target="_blank" rel="noopener noreferrer" class="ui-btn ui-btn-b f-s">
+                      <span class="flex"><span class="o"><span class="t">GOOGLE MAP</span></span></span>
+                      <span class="bg"></span>
+                      <span class="bd"></span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section data-bg="black" class="Pf r St sub-footer">
+              <div class="Pf-bg-card" data-radius-rt="1" data-radius-lt="1">
+                <div class="Sm-mount" data-sm-mount></div>
+              </div>
+            </section>
           </div>
-        </div>
-        <div class="blueprint-grid" id="js-blueprints-grid"></div>
+
+          <!-- ==================== VIEW: ARCHIVES ==================== -->
+          <div data-page-name="archives" class="route-view" hidden>
+            <section class="St archives-page">
+              <div class="body archives-head">
+                <div>
+                  <h2 class="page-h2 h2 serif">Archives</h2>
+                  <p class="f-s">DRAG OR SCROLL TO EXPLORE EXPERIMENTAL STUDIES &amp; LAUNCHES</p>
+                </div>
+              </div>
+              <div class="archive-stage" id="js-archive-stage" data-cursor-type="view">
+                <div class="archive-ul" id="js-archive-grid"></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ==================== VIEW: CONTACT ==================== -->
+          <div data-page-name="contact" class="route-view" hidden>
+            <section class="St contact-page">
+              <div class="body">
+                <h2 class="page-h2 h2 serif">Contact</h2>
+                <div class="contact-grid">
+                  <div class="contact-block">
+                    <span class="f-s">INQUIRIES &amp; FEEDBACK</span>
+                    <p>We handle everything from design to development to guarantee quality. Timelines typically range from 1 to 4 months.</p>
+                    <button type="button" class="ui-btn-mail contact-mail-btn" data-email="hello@garden-eight.com">
+                      <span class="label-body">
+                        <span class="h w400"><span class="o"><span class="t">M : </span></span></span>
+                        <span class="label">
+                          <span class="o">
+                            <span class="t">hello@garden-eight.com</span>
+                            <span class="t nlv">Copy to clipboard</span>
+                            <span class="t nlv">Copied</span>
+                          </span>
+                        </span>
+                      </span>
+                    </button>
+                  </div>
+
+                  <div class="contact-block">
+                    <span class="f-s">RECRUITMENT</span>
+                    <p>Currently welcoming enthusiastic Designer / Developers and Directors (English proficiency preferred for Directors).</p>
+                    <button type="button" class="ui-btn-mail contact-mail-btn" data-email="join@garden-eight.com">
+                      <span class="label-body">
+                        <span class="h w400"><span class="o"><span class="t">M : </span></span></span>
+                        <span class="label">
+                          <span class="o">
+                            <span class="t">join@garden-eight.com</span>
+                            <span class="t nlv">Copy to clipboard</span>
+                            <span class="t nlv">Copied</span>
+                          </span>
+                        </span>
+                      </span>
+                    </button>
+                  </div>
+
+                  <div class="contact-block">
+                    <span class="f-s">STUDIO LOCATION &amp; TIME</span>
+                    <p>Kitazawa Takara Bld. 4F, 3-20-18 Kitazawa, Setagaya-ku, Tokyo, 155-0031, Japan</p>
+                    <p class="tokyo-clock" id="js-tokyo-clock">TOKYO JST — 00:00:00</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section data-bg="black" class="Pf r St sub-footer">
+              <div class="Pf-bg-card" data-radius-rt="1" data-radius-lt="1">
+                <div class="Sm-mount" data-sm-mount></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ==================== VIEW: AI (HACHI) ==================== -->
+          <div data-page-name="ai" class="route-view" hidden>
+            <section class="St ai-page">
+              <div class="chat-header" id="js-chat-header">
+                <div class="Sh-body">
+                  <div class="chat-hachi-badge f-s">EXPERIMENTAL AI ASSISTANT / HACHI</div>
+                  <h2 class="h2 page-h2 serif">Ask Hachi</h2>
+                  <p class="chat-subtitle" data-i18n="aiIntro">I’m Hachi, an experimental AI assistant for Garden Eight. Ask about our services, team animals, pricing, or recruitment!</p>
+                </div>
+              </div>
+
+              <div class="chat-output" id="js-chat-output">
+                <div class="chat-output-header"></div>
+                <div class="chat-body" id="js-chat-messages"></div>
+                <div class="chat-output-footer"></div>
+              </div>
+
+              <div class="chat-form">
+                <div class="chat-body">
+                  <div class="chat-qa">
+                    <div class="chat-qa-scroll">
+                      <div class="chat-qa-ul" id="js-chat-qa-pills"></div>
+                    </div>
+                  </div>
+                  <form class="chat-form-body" id="js-hachi-form">
+                    <div class="chat-textarea-wrap">
+                      <textarea class="chat-textarea" id="js-hachi-input" rows="1" maxlength="400" placeholder="Ask Hachi anything about Garden Eight..."></textarea>
+                      <div class="chat-submit">
+                        <div class="chat-submit-body">
+                          <button type="submit" class="chat-button" aria-label="Send message">
+                            <span class="ui-scroll">
+                              <span class="arrow r">
+                                <svg viewBox="0 0 100 100" class="bg"><use href="#i-circle" /></svg>
+                                <svg viewBox="0 0 100 100" class="path"><use href="#i-arrow" /></svg>
+                              </span>
+                            </span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                  <div class="chat-attention f-s">
+                    Hachi is an experimental assistant using Garden Eight's FAQ knowledge base. For inquiries, write to hello@garden-eight.com.
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ==================== VIEW: FAQ ==================== -->
+          <div data-page-name="faq" class="route-view" hidden>
+            <section class="St c-subpage">
+              <div class="body">
+                <h2 class="page-h2 h2 serif">FAQ</h2>
+                <div class="c-subpage-span"><svg viewBox="0 0 53.84 53.72"><use href="#i-start" /></svg></div>
+                <div class="c-subpage-body">
+                  <div class="markdown faq-content" id="js-faq-content"></div>
+                </div>
+              </div>
+            </section>
+            <section data-bg="black" class="Pf r St sub-footer">
+              <div class="Pf-bg-card" data-radius-rt="1" data-radius-lt="1">
+                <div class="Sm-mount" data-sm-mount></div>
+              </div>
+            </section>
+          </div>
+
+        </main>
       </div>
-    </section>
+    </div>
 
-    <!-- ==================== VIEW: ABOUT ==================== -->
-    <section data-page="about" class="page-view" hidden>
-      <div class="subpage body">
-        <div class="subpage-head">
-          <span class="mono-tag">ABOUT THE INITIATIVE</span>
-          <h1 class="h2 serif">Why replace forms with an <span class="italic-accent">experience</span>?</h1>
-        </div>
-        <div class="about-grid">
-          <article class="glass-card about-card">
-            <span class="mono-tag">01 / THE PROBLEM</span>
-            <h3>Nobody enjoys cold survey links.</h3>
-            <p>When sharing an open-source call for ideas on LinkedIn, X, or Discord, traditional 15-field forms get abandoned in seconds. People want to feel the craft of the builder before sharing their requirements.</p>
-          </article>
-          <article class="glass-card about-card">
-            <span class="mono-tag">02 / THE STUDIO FLOW</span>
-            <h3>Conversational requirement capture.</h3>
-            <p>Visitors click expressive prompt pills or type naturally. Within 60 seconds, the studio turns rough thoughts into a structured technical spec—complete with recommended stack, scope, and license.</p>
-          </article>
-          <article class="glass-card about-card">
-            <span class="mono-tag">03 / ZERO-BACKEND OPENNESS</span>
-            <h3>GitHub Pages + GitHub Issues native.</h3>
-            <p>Everything runs client-side with no tracking cookies or secret servers. Submissions open pre-formatted GitHub Issues (or route to an optional webhook) so the entire community can vote, fork, and build together.</p>
-          </article>
-          <article class="glass-card about-card">
-            <span class="mono-tag">04 / DESIGN ETHOS</span>
-            <h3>Inspired by kinetic editorial WebGL.</h3>
-            <p>Crafted with a warm bone &amp; obsidian palette, procedural 3D faceted crystal geometry in Three.js, masked kinetic typography, and accessible keyboard-first interactions.</p>
-          </article>
+    <!-- Custom Bevel Cursor & Scroll Progress Ring (As) -->
+    <div class="As">
+      <div class="ui-cursor h1 ui-fixed" id="js-cursor" aria-hidden="true">
+        <div class="ui-cursor-body r">
+          <div class="icon">
+            <svg viewBox="0 0 100 100" class="path"><use href="#i-arrow" /></svg>
+          </div>
+          <div class="bg bevel"><div></div></div>
         </div>
       </div>
-    </section>
 
-    <!-- ==================== VIEW: LEGAL & SECURITY ==================== -->
-    <section data-page="legal" class="page-view" hidden>
-      <div class="subpage body">
-        <div class="subpage-head">
-          <span class="mono-tag">GOVERNANCE, SECURITY &amp; LICENSING</span>
-          <h1 class="h2 serif">Built safe, <span class="italic-accent">transparent</span>, and open.</h1>
-        </div>
-        <div class="legal-stack">
-          <article class="glass-card legal-card">
-            <span class="mono-tag">LICENSE / MIT</span>
-            <h3>Open-Source MIT License</h3>
-            <p>Copyright &copy; 2026 Kaushal &amp; Contributors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies.</p>
-            <p class="legal-note">All 3D geometries, shaders, stylesheets, and application logic in this repository are original open-source implementations. Third-party dependencies (Three.js under MIT, Google Fonts under SIL OFL 1.1) retain their respective licenses.</p>
-          </article>
-
-          <article class="glass-card legal-card">
-            <span class="mono-tag">SECURITY / CLIENT-SIDE GUARANTEES</span>
-            <h3>Security Policy &amp; Zero-XSS Architecture</h3>
-            <ul class="legal-list">
-              <li><strong>Strict CSP:</strong> Enforces <code>default-src 'self'</code>, <code>object-src 'none'</code>, and zero inline script execution.</li>
-              <li><strong>DOM Safety:</strong> All user-entered idea text and GitHub API responses are rendered strictly via <code>textContent</code> and safe DOM constructors—never <code>innerHTML</code>.</li>
-              <li><strong>Zero Secret Exposure:</strong> No API keys, OAuth secrets, or private tokens exist anywhere in client assets.</li>
-              <li><strong>Input Validation &amp; Rate Limiting:</strong> Form inputs enforce strict character bounds, URL protocol checks (<code>https://</code> only), honeypot spam protection, and client-side cooldowns.</li>
-              <li><strong>Privacy First:</strong> Drafts live only in your browser's <code>localStorage</code> until you explicitly choose to publish to GitHub Issues or download your spec.</li>
-            </ul>
-            <p class="legal-note">Report security issues responsibly via <code>SECURITY.md</code> or GitHub Security Advisories in <code>kaushalboii/what-can-we-create-next</code>.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Custom Magnetic Cursor -->
-  <div class="ui-cursor" id="js-cursor" aria-hidden="true">
-    <div class="ui-cursor-ring">
-      <span class="ui-cursor-label" id="js-cursor-label"></span>
-      <svg viewBox="0 0 100 100" class="ui-cursor-arrow"><use href="#i-arrow" /></svg>
+      <button type="button" aria-label="Scroll" class="ui-scroll ui-fixed" id="js-scroll-btn">
+        <span class="ui-scroll-body">
+          <svg viewBox="0 0 124 124" class="progress">
+            <path d="M62,2A60,60,0,1,1,2,62,60,60,0,0,1,62,2" class="js-sc-progress" id="js-sc-progress"></path>
+          </svg>
+          <span class="arrow r">
+            <svg viewBox="0 0 100 100" class="bg"><title>Scroll</title><use href="#i-circle" /></svg>
+            <svg viewBox="0 0 100 100" class="path"><use href="#i-arrow" /></svg>
+          </span>
+        </span>
+      </button>
     </div>
   </div>
 
-  <!-- Circular Scroll Progress Button -->
-  <button type="button" class="ui-scroll" id="js-scroll-btn" aria-label="Scroll progress and quick scroll">
-    <svg viewBox="0 0 124 124" class="progress-svg" aria-hidden="true">
-      <circle cx="62" cy="62" r="58" class="progress-track" />
-      <circle cx="62" cy="62" r="58" class="progress-bar" id="js-scroll-progress" />
-    </svg>
-    <span class="scroll-arrow" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><use href="#i-arrow" /></svg>
-    </span>
-  </button>
-
-  <!-- Toast Notification -->
-  <div class="toast" id="js-toast" role="status" aria-live="polite"></div>
+  <!-- Reusable Sitemap Template (Sm) -->
+  <template id="js-sm-template">
+    <div class="Sm">
+      <div class="Sm-b r">
+        <div class="Sm-li _logo">
+          <a href="#home" data-to="home" aria-label="Garden Eight" class="logovr clip-y js-iv" data-shown="1">
+            <span class="o">
+              <svg viewBox="0 0 160 90" class="t">
+                <title>Garden Eight</title>
+                <path d="M38.7,26.3L14.7,48.2c0,0-1.3-0.4-2.4-1.4c-1-0.9-1.5-2.6-1.5-2.6l18-16c-12.9,2.5-27.6,5.4-27.2,5.3 c0,0-0.7-0.9-1.1-2.2c-0.5-1.5-0.1-3.1-0.1-3.1l40.3-7.5l-1.9-1.7L50.1,8.4c0,0,1.6,0,2.7,1.1c1,0.9,1.5,2.7,1.5,2.7l-8.5,7.7 L56,18c0,0,1.4,1.3,1.9,2.5c0.5,1.3,0.4,4.3,0.4,4.3L35.1,50.1c0,0-3.5-0.8-4.7-2.5c-1.2-1.7-1.9-4.4-1.9-4.4l3.6-3.1l3.3,5 l0.6-5.3l12-12.6l4.3-3.3l-4.4,0.7C47.8,24.6,44.1,25.3,38.7,26.3z M74.1,32.4L54.9,35l-0.5,0.5c0,0-0.4,0.8-0.1,2.1 c0.2,1.1,0.9,2.1,0.9,2.1l0.7,0.4l18.8-2.6c0,0,0.7-1.2,0.5-2.7c-0.2-1.4-0.7-2.2-0.7-2.2L74.1,32.4z M62,21.5 c1.1-0.3,2-0.9,2-0.9l2.5-9l1.8,8.2c0,0,1.3,0.1,2.3-0.2c0.9-0.2,1.6-0.8,1.9-0.9L70,5.9c0,0-1.1-0.2-2.1,0c-1.3,0.3-2,0.7-2,0.7 l-2.6,10.9l-2.3-10c0,0-0.9-0.3-2.4-0.1c-1.7,0.3-2.3,1-2.3,1l3.5,13.1C59.8,21.6,60.8,21.8,62,21.5z M79.8,18.1l23.5-3l-4.9,4.5 l-27.5,3.9c0,0-0.5,1.1-0.1,3c0.3,1.5,1.3,2.2,1.3,2.2l25-3.5l2.8,1.8L95,27.2c0,0-3.3,4.5-7.3,9.7c-3.1,4.1-7.9,10.3-7.9,10.3 s0.8,1.5,1.8,2.1c1,0.6,3,0.7,3,0.7l17.8-21.8l-0.1-2.9l-1.3-0.8l14-2c0,0,0.6-0.7,0.5-2.7c0-0.3-0.1-0.5-0.1-0.8c0,0,0.1,0,0.1,0 l2.5-9.4l2,8.5c0,0,1.1,0.1,2.2-0.2c1-0.3,1.9-1,1.9-1l-3-12.7c0,0-1-0.2-2.1,0c-1.3,0.3-1.9,0.9-1.9,0.9l-2.2,10.6L112.1,6 c0,0-1-0.2-2,0.1c-0.9,0.3-2,1-2,1l2.7,10.8l-11,1.6c2.6-1.8,7.7-5.2,7.7-5.2s0.3-1.3,0-2.5c-0.3-1.4-0.9-1.8-0.9-1.8l-27.5,3.3 c0,0-0.5,1.4-0.2,2.7C79,17.3,79.8,18.1,79.8,18.1z M119.1,22.2c-0.1,0.7-0.4,4-0.4,4l8.7,2.8l-3.5,3.4l0.5,0.3l6.7-3 c0,0,1.1-1.8,1.4-2.8c0.3-1,0.5-2.6,0.5-2.6s-2.8-1.1-6.5-2.1c-3.7-1.1-6.2-1.7-6.2-1.7S119.2,21.8,119.1,22.2z M159.2,25.6 c-0.7-1.2-1.8-1.8-1.8-1.8l-1,0.1l-31.9,16.9l-2.9-1l0.2-1.3l1.2-4.8l-0.6-0.2l-4.7,2.4l-0.8,6.6l0.6,1.8l7.3,3.7l34.7-20 C159.6,28,160,27,159.2,25.6z M64.1,70.1C64,69.1,63.4,68,63.4,68l-0.5-0.2l-17.6,5l1.6-7.9l-0.3-0.8l-1.1-0.6l8.9-1.3l1.3-1.3 l-0.6,2.3l4-0.2c0,0,1.7-1.5,1.8-3.5c0.1-1.3-0.2-2.3-0.2-2.3L59.9,57l-31.8,3.5L27.7,61c0,0-0.2,1.2,0.1,2.6 c0.3,1.4,0.9,2.3,0.9,2.3l12.6-1.8l-3.2,11.6l-0.8-0.9c0,0-17.8,5-17.9,5.1l-0.2,0.7c0,0-0.2,1.4,0.4,2.8c0.5,1.4,1.6,2.1,1.7,2.1 l23-6.9l20-6.1C64.2,72.5,64.4,71.2,64.1,70.1z M86.2,62.7l4.4-1.3l12-11.7l0-0.4c0,0,0-1-1.4-1.9c-1.3-0.9-2.9-1.1-2.9-1.1 l-2.8,2l0.5,0.4l-33,30.2l0,0.7c0,0,0.7,1.2,1.7,1.9c1.5,1,3,1.1,3,1.1l17.6-16.9l0.4,0.3L82,83.8l0.6,0.7c0,0,0.8,0.7,2.7,0.7 c2.1,0,3.6-0.8,3.6-0.8L92,64l-0.7-1.1L86.2,62.7z M114.3,64l-2.1,2l1.6-19.1c0,0-1-0.8-2.7-0.9c-1.7-0.1-2.9,0.5-2.9,0.5l-1.8,14 l3.1,2.8l-0.1,0.1l-7.3-0.9l-0.4,0.2c0,0-0.6,0.6-0.9,2.4c-0.2,1.6,0.2,3,0.2,3l4.6,0.6l-1.8,15.4l0.5,0.7c0,0,1.2,0.8,3.1,0.7 c2,0,3.2-0.6,3.2-0.6l1.3-15.4l31.6,4.4c0,0,0.8-1.2,1.1-2.6c0.3-1.4-0.1-3.1-0.1-3.1L114.3,64z"></path>
+              </svg>
+            </span>
+          </a>
+        </div>
+        <div class="Sm-li _address">
+          <small class="address">©2022</small>
+          <a href="#faq" data-to="faq" class="a">FAQ</a>
+          <a href="https://patio.garden-eight.com/" target="_blank" rel="noopener noreferrer" class="a">PATIO</a>
+        </div>
+        <div class="Sm-li _sns">
+          <ul class="sns">
+            <li><a href="https://www.instagram.com/garden_eight/" target="_blank" rel="noopener noreferrer" class="a"><span class="r o"><span class="t">IG</span><span class="b"></span></span></a></li>
+            <li><a href="https://twitter.com/GardenEight/" target="_blank" rel="noopener noreferrer" class="a"><span class="r o"><span class="t">TW</span><span class="b"></span></span></a></li>
+            <li><a href="https://www.linkedin.com/company/gardeneight/" target="_blank" rel="noopener noreferrer" class="a"><span class="r o"><span class="t">IN</span><span class="b"></span></span></a></li>
+          </ul>
+        </div>
+        <div class="Sm-li _mail">
+          <button type="button" class="ui-btn-mail js-copy-mail" data-email="hello@garden-eight.com">
+            <span class="label-body">
+              <span class="h w400"><span class="o"><span class="t">M : </span></span></span>
+              <span class="label">
+                <span class="o">
+                  <span class="t">hello@garden-eight.com</span>
+                  <span class="t nlv">Copy to clipboard</span>
+                  <span class="t nlv">Copied</span>
+                </span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </template>
 
   <script type="module" src="./assets/js/app.js"></script>
 </body>
