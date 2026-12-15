@@ -7,23 +7,21 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://cdn.jsdelivr.net https://formspree.io https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io https://api.web3forms.com;" />
 
-  <title>What Can We Build Next? — Interactive Open-Source Idea Studio</title>
-  <meta name="description" content="Skip boring survey forms. Co-design and pitch open-source websites, apps, and systems in an interactive 3D WebGL studio." />
+  <title>What Can We Build Next? — 44K Particle Open-Source Studio</title>
+  <meta name="description" content="Pure-code 44,000-point Three.js GLSL morphing studio collecting open-source website, app, and system ideas interactively." />
   <meta name="author" content="M Kaushal Maran & Open-Source Contributors" />
   <meta name="theme-color" content="#dbd6d0" />
 
-  <!-- LinkedIn / Open Graph Meta -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="What Can We Build Next? — Interactive Open-Source Idea Studio" />
-  <meta property="og:description" content="Got an idea for an open-source website, app, or system? Shape your requirements interactively instead of filling out a boring form." />
+  <meta property="og:title" content="What Can We Build Next? — Interactive 44K Particle Studio" />
+  <meta property="og:description" content="Skip boring survey forms. Co-design an open-source website, app, or system in an interactive 44,000-point WebGL studio." />
   <meta property="og:url" content="https://kaushalboii.github.io/what-can-we-create-next/" />
   <meta property="og:image" content="https://kaushalboii.github.io/what-can-we-create-next/assets/svg/og-preview.svg" />
   <meta property="og:site_name" content="Build Next Studio" />
 
-  <!-- Twitter / X Meta -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="What Can We Build Next? — Open-Source Idea Studio" />
-  <meta name="twitter:description" content="Interactive 3D WebGL requirement studio for open-source websites, apps, and systems." />
+  <meta name="twitter:title" content="What Can We Build Next? — 44K Particle Idea Studio" />
+  <meta name="twitter:description" content="44,000-point Three.js GLSL morphing requirement studio for open-source websites, apps, and systems." />
   <meta name="twitter:image" content="https://kaushalboii.github.io/what-can-we-create-next/assets/svg/og-preview.svg" />
 
   <link rel="icon" type="image/svg+xml" href="./assets/svg/favicon.svg" />
@@ -33,7 +31,6 @@
   <link rel="stylesheet" href="./assets/css/main.css" />
 </head>
 <body data-bg="white" data-view="home" data-menu-opened="false" data-cursor-type="default">
-  <!-- SVG Sprite Icons -->
   <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
     <symbol id="i-arrow" viewBox="0 0 100 100">
       <path d="M71.29,50.06C62.62,43.34,66,53.32,55.73,70l-4.27,7.19V68c0-8.51-.41-47.13,7.45-50.87v-.5H41.09v.5C49,20.82,48.54,59.44,48.54,68v9.21L44.27,70C34,53.32,37.38,43.34,28.71,50.06L20.4,56l.28.41c8.19-2,15.43,8.34,21.19,15.31l7.52,10.86h0l.61.89.61-.89h0l7.52-10.86c5.76-7,13-17.33,21.19-15.31L79.6,56Z" />
@@ -41,25 +38,28 @@
     <symbol id="i-spark" viewBox="0 0 54 54">
       <path d="M48.43,25.65a1.21,1.21,0,0,1,0,2.41q-18.27,2-20.3,20.3a1.21,1.21,0,0,1-2.41,0q-2-18.27-20.3-20.3a1.21,1.21,0,0,1,0-2.41q18.27-2,20.3-20.3a1.21,1.21,0,0,1,2.41,0Q30.16,23.62,48.43,25.65Z" />
     </symbol>
-    <symbol id="i-circle" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="50" />
-    </symbol>
   </svg>
 
-  <!-- Kinetic Intro Curtain ("Build Zero" -> "Build Next") -->
-  <div class="loading-curtain" id="js-loading-curtain" aria-hidden="true">
-    <div class="loading-text">
-      <span class="o"><span class="t">Build</span></span>
-      <span class="o loading-flip">
-        <span class="t flip-zero">Zero</span>
-        <span class="t flip-eight">Next</span>
-      </span>
+  <!-- 20-Slot Orbital Dot Preloader over Starfield -->
+  <div class="preloader-curtain" id="js-preloader" aria-hidden="false">
+    <canvas id="js-preloader-stars" class="preloader-stars" aria-hidden="true"></canvas>
+    <div class="orbital-ring">
+      <div id="js-orbital-dots" class="orbital-dots"></div>
+      <div class="orbital-center">
+        <span class="mono-tag">44,000 POINTS</span>
+        <span class="orbital-pct" id="js-preloader-pct">0%</span>
+      </div>
     </div>
   </div>
 
+  <!-- Procedural Film Grain & Disintegration FX Canvases -->
+  <canvas id="js-film-grain" class="film-grain" aria-hidden="true"></canvas>
+  <canvas id="js-disintegrate-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <canvas id="js-cursor-ribbon" class="fx-canvas" aria-hidden="true"></canvas>
+
   <!-- Fixed Editorial Header -->
   <header class="hd" role="banner">
-    <a href="#home" data-route="home" class="ui-name" aria-label="Build Next Home">
+    <a href="#home" data-route="home" class="ui-name js-disintegrate" aria-label="Build Next Home">
       <span class="logo-txt f-logo">
         <span class="o"><span class="t">Build</span></span>
         <span class="o"><span class="t accent-word">Next</span></span>
@@ -68,7 +68,7 @@
 
     <div class="hd-status" aria-live="polite">
       <span class="status-dot" aria-hidden="true"></span>
-      <span class="mono-tag">OPEN-SOURCE LAB / 2026</span>
+      <span class="mono-tag">44K POINTS / PURE CODE</span>
     </div>
 
     <button type="button" class="ui-menu" id="js-menu-toggle" aria-expanded="false" aria-controls="js-nav-overlay" aria-label="Toggle navigation menu">
@@ -87,69 +87,36 @@
     <div class="ui-navi-body">
       <nav aria-label="Primary Navigation" class="ui-navi">
         <ul>
-          <li>
-            <a href="#home" data-route="home" class="navi-link">
-              <span class="navi-num">01</span>
-              <span class="navi-label">Home</span>
-              <span class="navi-sub">Interactive Overview</span>
-            </a>
-          </li>
-          <li>
-            <a href="#studio" data-route="studio" class="navi-link">
-              <span class="navi-num">02</span>
-              <span class="navi-label">Idea Studio</span>
-              <span class="navi-sub">Conversational Survey</span>
-            </a>
-          </li>
-          <li>
-            <a href="#blueprints" data-route="blueprints" class="navi-link">
-              <span class="navi-num">03</span>
-              <span class="navi-label">Blueprints</span>
-              <span class="navi-sub">Seeds &amp; Community Ideas</span>
-            </a>
-          </li>
-          <li>
-            <a href="#about" data-route="about" class="navi-link">
-              <span class="navi-num">04</span>
-              <span class="navi-label">About</span>
-              <span class="navi-sub">How We Build In Public</span>
-            </a>
-          </li>
-          <li>
-            <a href="#legal" data-route="legal" class="navi-link">
-              <span class="navi-num">05</span>
-              <span class="navi-label">Security &amp; License</span>
-              <span class="navi-sub">MIT, Copyright &amp; Privacy</span>
-            </a>
-          </li>
+          <li><a href="#home" data-route="home" class="navi-link js-disintegrate"><span class="navi-num">01</span><span class="navi-label">Home</span><span class="navi-sub">44K Particle Story</span></a></li>
+          <li><a href="#studio" data-route="studio" class="navi-link js-disintegrate"><span class="navi-num">02</span><span class="navi-label">Idea Studio</span><span class="navi-sub">Conversational Survey</span></a></li>
+          <li><a href="#blueprints" data-route="blueprints" class="navi-link js-disintegrate"><span class="navi-num">03</span><span class="navi-label">Blueprints</span><span class="navi-sub">Seeds &amp; Community Ideas</span></a></li>
+          <li><a href="#about" data-route="about" class="navi-link js-disintegrate"><span class="navi-num">04</span><span class="navi-label">About</span><span class="navi-sub">Architecture &amp; Ethos</span></a></li>
+          <li><a href="#legal" data-route="legal" class="navi-link js-disintegrate"><span class="navi-num">05</span><span class="navi-label">Security &amp; License</span><span class="navi-sub">MIT, Copyright &amp; Privacy</span></a></li>
         </ul>
       </nav>
       <div class="ui-navi-footer">
-        <div class="navi-meta">
-          <span class="mono-tag">SHARE ON LINKEDIN &amp; CO-BUILD IN OPEN SOURCE</span>
-        </div>
+        <div class="navi-meta"><span class="mono-tag">PURE THREE.JS + GLSL / ZERO IMAGES</span></div>
         <div class="navi-links">
-          <a href="https://github.com/kaushalboii/what-can-we-create-next" target="_blank" rel="noopener noreferrer">GITHUB</a>
-          <a href="#legal" data-route="legal">SECURITY</a>
-          <a href="#legal" data-route="legal">MIT LICENSE</a>
+          <a href="https://github.com/kaushalboii/what-can-we-create-next" target="_blank" rel="noopener noreferrer" class="js-disintegrate">GITHUB</a>
+          <a href="#legal" data-route="legal" class="js-disintegrate">SECURITY</a>
+          <a href="#legal" data-route="legal" class="js-disintegrate">MIT LICENSE</a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Full-Bleed WebGL 3D Canvas -->
+  <!-- Full-Bleed 44,000-Point Three.js Canvas -->
   <canvas id="js-back" class="webgl-canvas" aria-hidden="true"></canvas>
 
   <!-- Main SPA Views -->
   <main id="js-main" class="sc-main">
     <!-- ==================== VIEW: HOME ==================== -->
     <section data-page="home" class="page-view is-active">
-      <!-- Hero Stage -->
+      <!-- Stage 0: Dormant Mind & Bare Fractal Tree -->
       <div class="ph st js-iv" id="home-hero">
-        <div class="ph-lead clip-y js-iv">
-          <p class="f-s">
-            <span class="o"><span class="t">An interactive open-source lab</span></span>
-            <span class="o"><span class="t">collecting ideas from LinkedIn &amp; beyond</span></span>
+        <div class="ph-lead js-iv">
+          <p class="f-s blur-anim">
+            44,000-point WebGL open-source studio · Available globally · Based in India
           </p>
         </div>
 
@@ -161,81 +128,72 @@
             <span class="clip-line"><span class="w js-iv">next</span></span>
           </h1>
           <div class="hero-actions js-iv">
-            <a href="#studio-inline" class="pill-btn primary" id="js-jump-studio" data-cursor="START">
+            <a href="#studio-inline" class="pill-btn primary js-disintegrate" id="js-jump-studio" data-cursor="START">
               <span>Start Interactive Pitch</span>
               <span class="ball" aria-hidden="true"></span>
             </a>
-            <button type="button" class="pill-btn ghost" id="js-bloom-toggle" data-cursor="BLOOM">
-              <span id="js-bloom-btn-label">Watch It Blossom -></span>
+            <button type="button" class="pill-btn ghost js-disintegrate" id="js-bloom-toggle" data-cursor="BLOOM">
+              <span id="js-bloom-btn-label">Blossom 44K Points -></span>
             </button>
-            <a href="#blueprints" data-route="blueprints" class="pill-btn ghost" data-cursor="VIEW">
+            <a href="#blueprints" data-route="blueprints" class="pill-btn ghost js-disintegrate" data-cursor="VIEW">
               <span>Explore Seed Ideas</span>
             </a>
           </div>
-          <div class="bloom-hud glass-card js-iv" aria-label="3D Living Story Controls">
-            <div class="bloom-stage-tabs" role="group" aria-label="Story Chapters">
-              <button type="button" class="hud-tab is-active" data-sculpture="auto">Auto Story</button>
-              <button type="button" class="hud-tab" data-sculpture="mind">01 Mind</button>
-              <button type="button" class="hud-tab" data-sculpture="passing">02 Seed</button>
-              <button type="button" class="hud-tab" data-sculpture="planting">03 Plant</button>
-              <button type="button" class="hud-tab" data-sculpture="hand">04 Craft</button>
-              <button type="button" class="hud-tab" data-sculpture="backbone">05 Spine</button>
+
+          <div class="bloom-hud glass-card js-iv" aria-label="44K Particle Morph Controls">
+            <div class="bloom-stage-tabs" role="group" aria-label="Particle Morph Stages">
+              <button type="button" class="hud-tab is-active" data-stage="auto">Auto Scroll</button>
+              <button type="button" class="hud-tab" data-stage="0">01 Mind Tree</button>
+              <button type="button" class="hud-tab" data-stage="1">02 Blossom Globe</button>
+              <button type="button" class="hud-tab" data-stage="2">03 DNA Helix</button>
+              <button type="button" class="hud-tab" data-stage="3">04 Backbone Tunnel</button>
+              <button type="button" class="hud-tab" data-stage="4">05 Contact Frame</button>
             </div>
             <label class="bloom-slider-wrap">
-              <span class="mono-tag" id="js-bloom-stage-text">LIFE: DORMANT (22%)</span>
+              <span class="mono-tag" id="js-bloom-stage-text">BLOOM: DORMANT (22%)</span>
               <input type="range" min="0" max="100" value="22" id="js-bloom-slider" class="bloom-slider" />
             </label>
           </div>
         </div>
       </div>
 
-      <!-- Chapter II: Passing the Seed (Narrative Bridge) -->
-      <section class="pb st js-iv" id="story-passing">
+      <!-- Stage 1: Blossom Canopy & Fibonacci Globe -->
+      <section class="pb st js-iv" id="story-blossom">
         <div class="intro-wrap">
-          <span class="mono-tag story-kicker">CHAPTER II / PASSING THE SEED</span>
-          <p class="intro serif js-iv">
-            One person shares a spark of an idea — another catches it, shapes it, and brings dormant stone to life.
+          <span class="mono-tag story-kicker">01 -> 02 / FIBONACCI GLOBE &amp; BOTANICAL CANOPY</span>
+          <p class="intro serif split">
+            Every open-source idea starts as a bare branch in one person's mind — and blossoms when the community catches the seed.
           </p>
-          <p class="intro-sub js-iv">
-            Instead of boring survey forms, plant your requirements interactively below and watch the open-source ecosystem bloom from mind to hand to shared backbone.
+          <p class="intro-sub blur-anim">
+            Scroll through 44,000 real-time GLSL points morphing with scroll-velocity turbulence into the interactive studio below.
           </p>
         </div>
       </section>
 
-      <!-- Chapter III: Planting the Blueprint (Inline Conversational Studio) -->
+      <!-- Stage 2: DNA Idea Waveform + Inline Conversational Studio -->
       <section class="studio-section st" id="studio-inline" aria-labelledby="studio-heading">
         <div class="section-meta body js-iv">
           <div class="hr"><div></div></div>
           <div class="meta-row">
-            <span class="mono-tag">CHAPTER III / PLANTING THE BLUEPRINT</span>
-            <button type="button" class="link-inline" data-route="studio">OPEN FULLSCREEN STUDIO -&gt;</button>
+            <span class="mono-tag">03 / DNA WAVEFORM &amp; CONVERSATIONAL STUDIO</span>
+            <button type="button" class="link-inline js-disintegrate" data-route="studio">OPEN FULLSCREEN STUDIO -&gt;</button>
           </div>
         </div>
 
         <div class="studio-grid body">
           <div class="studio-left">
-            <h2 id="studio-heading" class="h2 serif js-iv">
-              Tell us what should <span class="italic-accent">exist</span> next.
+            <h2 id="studio-heading" class="h2 serif split">
+              Shape the <span class="italic-accent">blueprint</span> together.
             </h2>
-            <p class="studio-desc js-iv">
-              Every answer updates the live project blueprint and ripples through the 3D WebGL sculpture. Zero tracking cookies, zero forced sign-up.
+            <p class="studio-desc blur-anim">
+              No static Google Forms. Answer 6 conversational prompts to ripple the 44K-point DNA waveform and assemble your open-source spec live.
             </p>
             <div class="studio-stats js-iv">
-              <div class="stat-pill">
-                <span class="stat-label">MODE</span>
-                <span class="stat-val" id="js-inline-step-label">STEP 1 OF 6</span>
-              </div>
-              <div class="stat-pill">
-                <span class="stat-label">LICENSE</span>
-                <span class="stat-val">MIT / OPEN</span>
-              </div>
-              <div class="stat-pill">
-                <span class="stat-label">STORAGE</span>
-                <span class="stat-val">LOCAL DRAFT + GH</span>
-              </div>
+              <div class="stat-pill"><span class="stat-label">MODE</span><span class="stat-val" id="js-inline-step-label">STEP 1 OF 6</span></div>
+              <div class="stat-pill"><span class="stat-label">ENGINE</span><span class="stat-val">44K GLSL POINTS</span></div>
+              <div class="stat-pill"><span class="stat-label">LICENSE</span><span class="stat-val">MIT / OPEN</span></div>
             </div>
 
-            <!-- Live Preview Blueprint Mini-Card -->
             <aside class="blueprint-mini glass-card js-iv" aria-label="Live Blueprint Summary">
               <div class="bp-head">
                 <span class="mono-tag">LIVE BLUEPRINT SPEC</span>
@@ -251,77 +209,73 @@
             </aside>
           </div>
 
-          <!-- Conversational Chat Mount -->
           <div class="studio-right">
             <div class="chat-shell glass-card" id="js-chat-mount-home"></div>
           </div>
         </div>
       </section>
 
-      <!-- Chapter IV: Growing by Hand (Infinite Marquee Showcase) -->
+      <!-- Stage 3: Vertebral Backbone & 3D Tunnel + Seed Marquee -->
       <section class="marquee-section st" aria-labelledby="marquee-heading">
         <div class="section-meta body js-iv">
           <div class="hr"><div></div></div>
           <div class="meta-row">
-            <span class="mono-tag" id="marquee-heading">CHAPTER IV / GROWING BY HAND — CLICK TO REMIX</span>
-            <a href="#blueprints" data-route="blueprints" class="link-inline">ALL BLUEPRINTS -&gt;</a>
+            <span class="mono-tag" id="marquee-heading">04 / BACKBONE TUNNEL — CLICK ANY SEED TO REMIX</span>
+            <a href="#blueprints" data-route="blueprints" class="link-inline js-disintegrate">ALL BLUEPRINTS -&gt;</a>
           </div>
         </div>
 
-        <div class="pickup-wrap" id="js-marquee-list">
-          <!-- Populated dynamically from blueprints.js -->
-        </div>
+        <div class="pickup-wrap" id="js-marquee-list"></div>
       </section>
 
-      <!-- Rounded-Top Dark Contrast Manifesto Footer (data-bg="black") -->
+      <!-- Stage 4: Dark Footer + Screen-Space Particle Frame around Contact/Submit -->
       <footer class="pf st" data-bg-trigger="black">
         <div class="pf-card">
           <div class="pf-body body">
             <div class="pf-top-row">
-              <span class="mono-tag">CHAPTER V / THE OPEN-SOURCE BACKBONE</span>
-              <button type="button" class="ui-btn-ghost" id="js-scroll-top">TOP</button>
+              <span class="mono-tag">05 / SCREEN-SPACE PARTICLE FRAME &amp; CONTACTS</span>
+              <button type="button" class="ui-btn-ghost js-disintegrate" id="js-scroll-top">TOP</button>
             </div>
 
             <div class="pf-manifesto js-iv">
-              <h2 class="h1-footer serif">
-                The open-source <span class="italic-accent">backbone</span> grows with you.
+              <h2 class="h1-footer serif split">
+                Let's build the next <span class="italic-accent">open-source</span> wave.
               </h2>
             </div>
 
-            <div class="pf-cols">
-              <div class="pf-col">
-                <p class="pf-lead">
-                  Every idea pitched here adds a vertebra to our shared open-source backbone — turning dormant stone concepts into living websites, developer apps, and collaborative systems.
-                </p>
-                <div class="pf-actions">
-                  <a href="#about" data-route="about" class="ui-link-ball">
-                    <span>ABOUT THE LAB</span>
-                    <span class="ball" aria-hidden="true"></span>
-                  </a>
-                  <a href="#legal" data-route="legal" class="ui-link-ball">
-                    <span>SECURITY &amp; LICENSE</span>
-                    <span class="ball" aria-hidden="true"></span>
-                  </a>
-                </div>
-              </div>
-
-              <div class="pf-col pf-meta-grid">
-                <div class="meta-block">
-                  <span class="mono-tag">SHARE THIS STUDIO</span>
-                  <div class="share-row">
-                    <button type="button" class="share-chip" data-share="linkedin">LinkedIn</button>
-                    <button type="button" class="share-chip" data-share="x">X / Twitter</button>
-                    <button type="button" class="share-chip" id="js-copy-link">Copy URL</button>
+            <!-- Screen-Space Rectangular Particle Outline locks around this box on scroll! -->
+            <div class="contact-frame-box" id="js-contact-frame-target">
+              <div class="pf-cols">
+                <div class="pf-col">
+                  <span class="mono-tag">DIRECT COLLABORATION &amp; LINKS</span>
+                  <p class="pf-lead">
+                    Working globally from India. Pitch an idea in the studio, remix a seed, or connect directly across platforms:
+                  </p>
+                  <div class="disintegrate-links">
+                    <button type="button" class="disintegrate-link js-disintegrate" id="js-copy-email">kaushalmaran@gmail.com</button>
+                    <a href="https://github.com/kaushalboii/what-can-we-create-next" target="_blank" rel="noopener noreferrer" class="disintegrate-link js-disintegrate">GitHub</a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="disintegrate-link js-disintegrate">LinkedIn</a>
                   </div>
                 </div>
-                <div class="meta-block">
-                  <span class="mono-tag">REPOSITORY &amp; GOVERNANCE</span>
-                  <ul class="footer-links">
-                    <li><a href="https://github.com/kaushalboii/what-can-we-create-next" target="_blank" rel="noopener noreferrer">GitHub Repo</a></li>
-                    <li><a href="https://github.com/kaushalboii/what-can-we-create-next/issues" target="_blank" rel="noopener noreferrer">Open Idea Issues</a></li>
-                    <li><a href="#legal" data-route="legal">MIT License &amp; Copyright</a></li>
-                    <li><a href="#legal" data-route="legal">Security Policy</a></li>
-                  </ul>
+
+                <div class="pf-col pf-meta-grid">
+                  <div class="meta-block">
+                    <span class="mono-tag">SHARE THIS STUDIO</span>
+                    <div class="share-row">
+                      <button type="button" class="share-chip js-disintegrate" data-share="linkedin">LinkedIn</button>
+                      <button type="button" class="share-chip js-disintegrate" data-share="x">X / Twitter</button>
+                      <button type="button" class="share-chip js-disintegrate" id="js-copy-link">Copy URL</button>
+                    </div>
+                  </div>
+                  <div class="meta-block">
+                    <span class="mono-tag">GOVERNANCE &amp; SECURITY</span>
+                    <ul class="footer-links">
+                      <li><a href="https://github.com/kaushalboii/what-can-we-create-next/issues" target="_blank" rel="noopener noreferrer" class="js-disintegrate">Open Idea Issues</a></li>
+                      <li><a href="#legal" data-route="legal" class="js-disintegrate">MIT License &amp; Copyright</a></li>
+                      <li><a href="#legal" data-route="legal" class="js-disintegrate">Security Policy</a></li>
+                      <li><a href="#about" data-route="about" class="js-disintegrate">About Architecture</a></li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
@@ -349,7 +303,7 @@
             <span class="mono-tag">INTERACTIVE CONVERSATIONAL INTAKE</span>
             <h1 class="h2 serif">Co-design your <span class="italic-accent">open-source</span> idea.</h1>
           </div>
-          <a href="#home" data-route="home" class="pill-btn ghost">Back to Home</a>
+          <a href="#home" data-route="home" class="pill-btn ghost js-disintegrate">Back to Home</a>
         </div>
         <div class="studio-fs-grid">
           <div class="chat-shell glass-card" id="js-chat-mount-full"></div>
@@ -364,9 +318,7 @@
         <div class="subpage-head">
           <span class="mono-tag">COMMUNITY &amp; SEED ARCHETYPES</span>
           <h1 class="h2 serif">Ideas waiting to be <span class="italic-accent">built</span>.</h1>
-          <p class="subpage-lead">
-            Live submissions from GitHub Issues combined with curated open-source seed prompts. Click any card to remix its architecture in the Interactive Studio.
-          </p>
+          <p class="subpage-lead">Live submissions from GitHub Issues combined with curated open-source seed prompts. Click any card to remix its architecture in the Studio.</p>
           <div class="filter-bar" id="js-blueprint-filters">
             <button type="button" class="filter-pill is-active" data-filter="all">All</button>
             <button type="button" class="filter-pill" data-filter="Website / Web App">Websites</button>
@@ -383,29 +335,29 @@
     <section data-page="about" class="page-view" hidden>
       <div class="subpage body">
         <div class="subpage-head">
-          <span class="mono-tag">ABOUT THE INITIATIVE</span>
-          <h1 class="h2 serif">Why replace forms with an <span class="italic-accent">experience</span>?</h1>
+          <span class="mono-tag">PURE-CODE 44,000-POINT ARCHITECTURE</span>
+          <h1 class="h2 serif">Why math &amp; particles instead of <span class="italic-accent">static forms</span>?</h1>
         </div>
         <div class="about-grid">
           <article class="glass-card about-card">
-            <span class="mono-tag">01 / THE PROBLEM</span>
-            <h3>Nobody enjoys cold survey links.</h3>
-            <p>When sharing an open-source call for ideas on LinkedIn, X, or Discord, traditional 15-field forms get abandoned in seconds. People want to feel the craft of the builder before sharing their requirements.</p>
+            <span class="mono-tag">01 / ZERO IMAGES, ZERO GLBS</span>
+            <h3>44,000 procedural GPU points.</h3>
+            <p>Every sculpture—the Mind + Fractal Tree, Fibonacci Blossom Globe, DNA Helix Waveform, Vertebral Tunnel, and Screen-Space Contact Frame—is computed cleanly in JavaScript and morphed in GLSL at 60 FPS.</p>
           </article>
           <article class="glass-card about-card">
-            <span class="mono-tag">02 / THE STUDIO FLOW</span>
+            <span class="mono-tag">02 / TACTILE KINETIC FX</span>
+            <h3>Scroll turbulence &amp; micro-interactions.</h3>
+            <p>Scroll velocity drives GLSL <code>uTurbulence</code>, paired with a 20-slot orbital preloader, procedural film grain, canvas cursor ribbon, word-split reveals, and particle-disintegration hover links.</p>
+          </article>
+          <article class="glass-card about-card">
+            <span class="mono-tag">03 / FORMLESS SURVEY</span>
             <h3>Conversational requirement capture.</h3>
-            <p>Visitors click expressive prompt pills or type naturally. Within 60 seconds, the studio turns rough thoughts into a structured technical spec—complete with recommended stack, scope, and license.</p>
+            <p>Visitors click expressive chips or type naturally to assemble a structured Markdown/JSON blueprint ready for GitHub Issues and LinkedIn collaboration.</p>
           </article>
           <article class="glass-card about-card">
-            <span class="mono-tag">03 / ZERO-BACKEND OPENNESS</span>
-            <h3>GitHub Pages + GitHub Issues native.</h3>
-            <p>Everything runs client-side with no tracking cookies or secret servers. Submissions open pre-formatted GitHub Issues (or route to an optional webhook) so the entire community can vote, fork, and build together.</p>
-          </article>
-          <article class="glass-card about-card">
-            <span class="mono-tag">04 / DESIGN ETHOS</span>
-            <h3>Kinetic WebGL &amp; custom GLB ready.</h3>
-            <p>Crafted with a warm bone &amp; obsidian palette, refractive Three.js studio sculpture (plus drop-in GLB/Draco support), masked kinetic typography, and accessible keyboard-first interactions.</p>
+            <span class="mono-tag">04 / ZERO-BACKEND OPENNESS</span>
+            <h3>GitHub Pages native &amp; MIT licensed.</h3>
+            <p>Runs as clean native ES Modules (`src/components/*.js`) with strict CSP, zero trackers, and automated GitHub Pages deployment.</p>
           </article>
         </div>
       </div>
@@ -422,49 +374,38 @@
           <article class="glass-card legal-card">
             <span class="mono-tag">LICENSE / MIT</span>
             <h3>Open-Source MIT License</h3>
-            <p>Copyright &copy; 2026 M Kaushal Maran &amp; Contributors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies.</p>
-            <p class="legal-note">All 3D geometries, shaders, stylesheets, and application logic in this repository are original open-source implementations. Third-party dependencies (Three.js under MIT, Google Fonts under SIL OFL 1.1) retain their respective licenses.</p>
+            <p>Copyright &copy; 2026 M Kaushal Maran &amp; Contributors. Permission is hereby granted, free of charge, to deal in the Software without restriction under the MIT License.</p>
           </article>
-
           <article class="glass-card legal-card">
             <span class="mono-tag">SECURITY / CLIENT-SIDE GUARANTEES</span>
             <h3>Security Policy &amp; Zero-XSS Architecture</h3>
             <ul class="legal-list">
               <li><strong>Strict CSP:</strong> Enforces <code>default-src 'self'</code>, <code>object-src 'none'</code>, and zero inline script execution.</li>
-              <li><strong>DOM Safety:</strong> All user-entered idea text and GitHub API responses are rendered strictly via <code>textContent</code> and safe DOM constructors—never <code>innerHTML</code>.</li>
-              <li><strong>Zero Secret Exposure:</strong> No API keys, OAuth secrets, or private tokens exist anywhere in client assets.</li>
-              <li><strong>Input Validation &amp; Rate Limiting:</strong> Form inputs enforce strict character bounds, URL protocol checks (<code>https://</code> only), honeypot spam protection, and client-side cooldowns.</li>
-              <li><strong>Privacy First:</strong> Drafts live only in your browser's <code>localStorage</code> until you explicitly choose to publish to GitHub Issues or download your spec.</li>
+              <li><strong>DOM Safety:</strong> All user inputs and GitHub API responses are rendered strictly via <code>textContent</code>—never <code>innerHTML</code>.</li>
+              <li><strong>Zero Secrets &amp; Zero Tracking:</strong> Drafts live locally in <code>localStorage</code> until explicitly exported or submitted.</li>
             </ul>
-            <p class="legal-note">Report security issues responsibly via <code>SECURITY.md</code> or GitHub Security Advisories in <code>kaushalboii/what-can-we-create-next</code>.</p>
           </article>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Custom Magnetic Bevel Cursor -->
   <div class="ui-cursor" id="js-cursor" aria-hidden="true">
     <div class="ui-cursor-ring">
       <span class="ui-cursor-label" id="js-cursor-label"></span>
-      <svg viewBox="0 0 100 100" class="ui-cursor-arrow"><use href="#i-arrow" /></svg>
     </div>
   </div>
 
-  <!-- Circular Scroll Progress Button -->
   <button type="button" class="ui-scroll" id="js-scroll-btn" aria-label="Scroll progress and quick scroll">
     <svg viewBox="0 0 124 124" class="progress-svg" aria-hidden="true">
       <circle cx="62" cy="62" r="58" class="progress-track" />
       <circle cx="62" cy="62" r="58" class="progress-bar" id="js-scroll-progress" />
     </svg>
-    <span class="scroll-arrow" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><use href="#i-arrow" /></svg>
-    </span>
+    <span class="scroll-arrow" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#i-arrow" /></svg></span>
   </button>
 
-  <!-- Toast Notification -->
   <div class="toast" id="js-toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./assets/js/app.js"></script>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>

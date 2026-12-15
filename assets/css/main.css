@@ -88,13 +88,13 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 }
 
 /* ==========================================================================
-   Intro Curtain ("Build Zero" -> "Build Next")
+   20-Slot Orbital Dot Preloader & FX Overlays
    ========================================================================== */
-.loading-curtain {
+.preloader-curtain {
   position: fixed;
   inset: 0;
   z-index: 500;
-  background: var(--col-black);
+  background: var(--col-black3);
   color: var(--col-white);
   display: flex;
   align-items: center;
@@ -103,50 +103,112 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   transition: opacity 0.75s var(--ease-expo), transform 0.85s var(--ease-expo);
 }
 
-html:not(.is-loading-a) .loading-curtain {
+html:not(.is-loading-a) .preloader-curtain {
   opacity: 0;
-  transform: translateY(-4%);
+  transform: scale(1.03);
 }
 
-.loading-text {
-  display: flex;
-  align-items: center;
-  gap: 0.45em;
-  font-family: var(--font-mono);
-  font-size: clamp(14px, 1.15vw, 18px);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.loading-text .o { overflow: hidden; display: inline-block; }
-
-.loading-flip {
-  position: relative;
-  height: 1.35em;
-  width: 4.5em;
-}
-
-.loading-flip .t {
+.preloader-stars {
   position: absolute;
-  left: 0;
-  top: 0;
-  transition: transform 0.65s var(--ease-expo), opacity 0.5s ease;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.flip-eight {
-  color: var(--col-orange);
+.orbital-ring {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  display: grid;
+  place-items: center;
+}
+
+.orbital-dots {
+  position: absolute;
+  inset: 0;
+}
+
+.orbital-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: rgba(219, 214, 208, 0.16);
+  transition: background 0.2s ease, transform 0.25s ease, box-shadow 0.2s ease;
+}
+
+.orbital-dot.is-lit {
+  background: var(--col-orange);
+  transform: scale(1.45);
+  box-shadow: 0 0 10px var(--col-orange);
+}
+
+.orbital-center {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.orbital-pct {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.film-grain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 180;
+  pointer-events: none;
+  opacity: 0.36;
+  mix-blend-mode: overlay;
+}
+
+.fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 190;
+  pointer-events: none;
+}
+
+/* Word-split & Character-blur Observers */
+.split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.split-word {
+  display: inline-block;
+  opacity: 0;
   transform: translateY(115%);
-  opacity: 0;
+  transition: transform 0.85s var(--ease-expo), opacity 0.85s var(--ease-expo);
 }
 
-html.is-loading-b .flip-zero {
-  transform: translateY(-115%);
-  opacity: 0;
-}
-
-html.is-loading-b .flip-eight {
-  transform: translateY(0);
+.split.is-visible .split-word {
   opacity: 1;
+  transform: translateY(0);
+}
+
+.blur-char {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(6px);
+  transition: opacity 0.65s ease, filter 0.65s ease, transform 0.65s var(--ease-expo);
+}
+
+.blur-anim.is-visible .blur-char {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
 }
 
 /* ==========================================================================
@@ -1050,11 +1112,40 @@ html:not(.is-loading-a) .bloom-hud,
   font-weight: 400;
 }
 
+.contact-frame-box {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 18px;
+  border: 1px solid rgba(219, 214, 208, 0.14);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.disintegrate-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+}
+
+.disintegrate-link {
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  color: var(--col-white);
+  border-bottom: 1px solid rgba(219, 214, 208, 0.3);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.disintegrate-link:hover {
+  color: var(--col-orange);
+  border-color: var(--col-orange);
+}
+
 .pf-cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(2rem, 5vw, 4.5rem);
-  margin-bottom: clamp(3rem, 6vw, 5rem);
 }
 
 .pf-lead {

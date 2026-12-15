@@ -1,19 +1,19 @@
 /**
- * Seed Blueprints & Read-Only GitHub Community Ideas Loader
+ * Seed Blueprints Marquee (with Procedural Wave-Distorted Capsules) & GitHub Community Loader
  * Copyright (c) 2026 M Kaushal Maran & Contributors — MIT License
  */
 
-import { CONFIG } from './config.js';
+import { CONFIG } from '../config.js';
 
 export const SEED_BLUEPRINTS = [
   {
-    id: 'seed-biomimetic-ui',
-    title: 'Living Botanical WebGL Kit',
+    id: 'seed-particle-kit',
+    title: '44K Particle Morph Studio',
     category: 'Website / Web App',
-    palette: ['#495b3c', '#f4c84c', '#dbd6d0'],
-    problem: 'Websites feel static and dead — let visitors grow living 3D ecosystems as they interact.',
+    palette: ['#1e1f1f', '#dc5648', '#dbd6d0'],
+    problem: 'Designers want scroll-driven GPU point-cloud storytelling without exporting heavy GLB binaries.',
     vibes: ['3D / WebGL', 'Minimal & Fast'],
-    requirements: 'InstancedMesh foliage, scroll-driven growth curves, custom GLB slot, accessible fallback.',
+    requirements: 'Custom GLSL morph targets, scroll-velocity turbulence, zero-build GitHub Pages export.',
     scope: 'Full Open-Source App (MIT)',
     author: 'Seed Archetype',
     sourceUrl: null
@@ -25,14 +25,14 @@ export const SEED_BLUEPRINTS = [
     palette: ['#2e4a3d', '#e4955c', '#dbd6d0'],
     problem: 'Knowledge tools lock ideas in proprietary clouds instead of growing organically across devices.',
     vibes: ['Local-First / Privacy', 'Real-Time Collab'],
-    requirements: 'CRDT sync, spatial mind-map tree, plain Markdown export, end-to-end encrypted peer mesh.',
+    requirements: 'CRDT sync, spatial mind-map tree, plain Markdown export, encrypted peer mesh.',
     scope: 'Full Open-Source App (MIT)',
     author: 'Seed Archetype',
     sourceUrl: null
   },
   {
     id: 'seed-vertebra-backbone',
-    title: 'Vertebra — Open-Source Dependency Spine',
+    title: 'Vertebra — Open-Source Spine',
     category: 'System / Infrastructure',
     palette: ['#141414', '#629642', '#f7e7a9'],
     problem: 'Maintainers cannot visually spot fragile single-maintainer packages in their dependency backbone.',
@@ -44,10 +44,10 @@ export const SEED_BLUEPRINTS = [
   },
   {
     id: 'seed-photosynth-scheduler',
-    title: 'Photosynth — Carbon-Aware Job Runner',
+    title: 'Photosynth — Carbon-Aware Runner',
     category: 'System / Infrastructure',
     palette: ['#2f3b22', '#dc5648', '#f4efe6'],
-    problem: 'Batch AI & CI workloads burn peak fossil energy when they could bloom during green-grid hours.',
+    problem: 'Batch AI & CI workloads burn peak fossil energy when they could run during green-grid hours.',
     vibes: ['Automation', 'AI-Assisted'],
     requirements: 'Grid carbon API hooks, Kubernetes/GitHub Actions adapter, live savings dashboard.',
     scope: 'Modular System (Apache-2.0)',
@@ -69,20 +69,13 @@ export const SEED_BLUEPRINTS = [
 ];
 
 function isSafeHttpsUrl(url) {
-  try {
-    const parsed = new URL(url);
-    return parsed.protocol === 'https:';
-  } catch {
-    return false;
-  }
+  try { return new URL(url).protocol === 'https:'; } catch { return false; }
 }
 
 export async function fetchCommunityBlueprints() {
   const endpoint = `https://api.github.com/repos/${encodeURIComponent(CONFIG.repoOwner)}/${encodeURIComponent(CONFIG.repoName)}/issues?state=open&per_page=10`;
   try {
-    const res = await fetch(endpoint, {
-      headers: { Accept: 'application/vnd.github+json' }
-    });
+    const res = await fetch(endpoint, { headers: { Accept: 'application/vnd.github+json' } });
     if (!res.ok) return SEED_BLUEPRINTS;
     const issues = await res.json();
     if (!Array.isArray(issues) || issues.length === 0) return SEED_BLUEPRINTS;
@@ -101,7 +94,6 @@ export async function fetchCommunityBlueprints() {
         author: item.user && item.user.login ? `@${item.user.login}` : 'Community',
         sourceUrl: isSafeHttpsUrl(item.html_url) ? item.html_url : null
       }));
-
     return [...community, ...SEED_BLUEPRINTS];
   } catch {
     return SEED_BLUEPRINTS;
@@ -121,7 +113,6 @@ export function renderMarquee(container, items, onRemix) {
 
     const track = document.createElement('span');
     track.className = 'mq-track';
-
     const [c1, c2, c3] = item.palette || ['#1e1f1f', '#dc5648', '#dbd6d0'];
 
     for (let i = 0; i < 3; i++) {
@@ -159,10 +150,7 @@ export function renderBlueprintsGrid(container, items, filter, onRemix) {
   if (!container) return;
   container.replaceChildren();
 
-  const filtered = filter === 'all'
-    ? items
-    : items.filter((item) => item.category === filter);
-
+  const filtered = filter === 'all' ? items : items.filter((item) => item.category === filter);
   if (filtered.length === 0) {
     const empty = document.createElement('p');
     empty.className = 'mono-tag';
@@ -174,23 +162,18 @@ export function renderBlueprintsGrid(container, items, filter, onRemix) {
   filtered.forEach((item) => {
     const card = document.createElement('article');
     card.className = 'glass-card blueprint-card';
-
     const top = document.createElement('div');
     top.className = 'bp-head';
-
     const cat = document.createElement('span');
     cat.className = 'mono-tag';
     cat.textContent = item.category;
-
     const badge = document.createElement('span');
     badge.className = 'bp-badge';
     badge.textContent = item.author;
-
     top.append(cat, badge);
 
     const h3 = document.createElement('h3');
     h3.textContent = item.title;
-
     const p = document.createElement('p');
     p.textContent = item.problem;
 
@@ -205,10 +188,9 @@ export function renderBlueprintsGrid(container, items, filter, onRemix) {
 
     const actions = document.createElement('div');
     actions.className = 'bp-action-row';
-
     const remixBtn = document.createElement('button');
     remixBtn.type = 'button';
-    remixBtn.className = 'bp-btn primary';
+    remixBtn.className = 'bp-btn primary js-disintegrate';
     remixBtn.textContent = 'Remix in Studio';
     remixBtn.addEventListener('click', () => onRemix(item));
     actions.appendChild(remixBtn);
@@ -218,7 +200,7 @@ export function renderBlueprintsGrid(container, items, filter, onRemix) {
       ghLink.href = item.sourceUrl;
       ghLink.target = '_blank';
       ghLink.rel = 'noopener noreferrer';
-      ghLink.className = 'bp-btn';
+      ghLink.className = 'bp-btn js-disintegrate';
       ghLink.textContent = 'GitHub Issue';
       actions.appendChild(ghLink);
     }
