@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#dbd6d0"/>
+  <g opacity="0.14" stroke="#1e1f1f" stroke-width="1">
+    <line x1="120" y1="0" x2="120" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="1080" y1="0" x2="1080" y2="630"/>
+    <line x1="0" y1="140" x2="1200" y2="140"/>
+    <line x1="0" y1="490" x2="1200" y2="490"/>
+  </g>
+  <polygon points="940,110 1090,260 940,510 790,260" fill="#1e1f1f" fill-opacity="0.06" stroke="#1e1f1f" stroke-width="2"/>
+  <polygon points="940,110 1090,260 940,290" fill="#dc5648" fill-opacity="0.22"/>
+  <line x1="790" y1="260" x2="1090" y2="260" stroke="#dc5648" stroke-width="2"/>
+  <text x="90" y="96" fill="#1e1f1f" font-family="sans-serif" font-size="22" font-weight="500" letter-spacing="4">OPEN-SOURCE LAB / INTERACTIVE INTAKE</text>
+  <text x="90" y="255" fill="#1e1f1f" font-family="Georgia, serif" font-size="108" font-weight="400">What can we</text>
+  <text x="90" y="370" fill="#1e1f1f" font-family="Georgia, serif" font-size="108" font-style="italic" font-weight="400">build next?</text>
+  <text x="90" y="455" fill="#3c3c3c" font-family="sans-serif" font-size="26">Skip boring survey forms. Co-design an open-source website, app, or system interactively.</text>
+  <rect x="90" y="505" width="290" height="52" rx="26" fill="#1e1f1f"/>
+  <text x="132" y="538" fill="#dbd6d0" font-family="sans-serif" font-size="18" font-weight="500" letter-spacing="2">LAUNCH STUDIO -&gt;</text>
+</svg>

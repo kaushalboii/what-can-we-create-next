@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://formspree.io https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io https://api.web3forms.com;" />
+
+  <title>What Can We Build Next? — Interactive Open-Source Idea Studio</title>
+  <meta name="description" content="Skip boring survey forms. Co-design and pitch open-source websites, apps, and systems in an interactive WebGL studio." />
+  <meta name="author" content="Kaushal & Open-Source Contributors" />
+  <meta name="theme-color" content="#dbd6d0" />
+
+  <!-- LinkedIn / Open Graph Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="What Can We Build Next? — Interactive Open-Source Idea Studio" />
+  <meta property="og:description" content="Got an idea for an open-source website, app, or system? Shape your requirements interactively instead of filling out a boring form." />
+  <meta property="og:url" content="https://kaushalboii.github.io/what-can-we-create-next/" />
+  <meta property="og:image" content="https://kaushalboii.github.io/what-can-we-create-next/assets/svg/og-preview.svg" />
+  <meta property="og:site_name" content="Build Next Studio" />
+
+  <!-- Twitter / X Meta -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What Can We Build Next? — Open-Source Idea Studio" />
+  <meta name="twitter:description" content="Interactive WebGL requirement studio for open-source websites, apps, and systems." />
+  <meta name="twitter:image" content="https://kaushalboii.github.io/what-can-we-create-next/assets/svg/og-preview.svg" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/svg/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@200;300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/main.css" />
+</head>
+<body data-bg="white" data-view="home" data-menu-opened="false" class="is-loading">
+  <!-- SVG Sprite Icons -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 100 100">
+      <path d="M71.29,50.06C62.62,43.34,66,53.32,55.73,70l-4.27,7.19V68c0-8.51-.41-47.13,7.45-50.87v-.5H41.09v.5C49,20.82,48.54,59.44,48.54,68v9.21L44.27,70C34,53.32,37.38,43.34,28.71,50.06L20.4,56l.28.41c8.19-2,15.43,8.34,21.19,15.31l7.52,10.86h0l.61.89.61-.89h0l7.52-10.86c5.76-7,13-17.33,21.19-15.31L79.6,56Z" />
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 54 54">
+      <path d="M48.43,25.65a1.21,1.21,0,0,1,0,2.41q-18.27,2-20.3,20.3a1.21,1.21,0,0,1-2.41,0q-2-18.27-20.3-20.3a1.21,1.21,0,0,1,0-2.41q18.27-2,20.3-20.3a1.21,1.21,0,0,1,2.41,0Q30.16,23.62,48.43,25.65Z" />
+    </symbol>
+    <symbol id="i-circle" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="50" />
+    </symbol>
+  </svg>
+
+  <!-- Fixed Editorial Header -->
+  <header class="hd" role="banner">
+    <a href="#home" data-route="home" class="ui-name" aria-label="Build Next Home">
+      <span class="logo-txt f-logo">
+        <span class="o"><span class="t">Build</span></span>
+        <span class="o"><span class="t accent-word" id="js-brand-word">Next</span></span>
+      </span>
+    </a>
+
+    <div class="hd-status" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="mono-tag">OPEN-SOURCE LAB / 2026</span>
+    </div>
+
+    <button type="button" class="ui-menu" id="js-menu-toggle" aria-expanded="false" aria-controls="js-nav-overlay" aria-label="Toggle navigation menu">
+      <span class="ui-menu-track">
+        <span class="y">CLOSE</span>
+        <span class="y">MENU</span>
+      </span>
+    </button>
+  </header>
+
+  <!-- Full-Screen Kinetic Navigation Overlay -->
+  <div class="ui-navi-wrap" id="js-nav-overlay" aria-hidden="true">
+    <div class="ui-navi-bg"></div>
+    <div class="ui-navi-body">
+      <nav aria-label="Primary Navigation" class="ui-navi">
+        <ul>
+          <li>
+            <a href="#home" data-route="home" class="navi-link">
+              <span class="navi-num">01</span>
+              <span class="navi-label">Home</span>
+              <span class="navi-sub">Interactive Overview</span>
+            </a>
+          </li>
+          <li>
+            <a href="#studio" data-route="studio" class="navi-link">
+              <span class="navi-num">02</span>
+              <span class="navi-label">Idea Studio</span>
+              <span class="navi-sub">Conversational Survey</span>
+            </a>
+          </li>
+          <li>
+            <a href="#blueprints" data-route="blueprints" class="navi-link">
+              <span class="navi-num">03</span>
+              <span class="navi-label">Blueprints</span>
+              <span class="navi-sub">Seeds &amp; Community Ideas</span>
+            </a>
+          </li>
+          <li>
+            <a href="#about" data-route="about" class="navi-link">
+              <span class="navi-num">04</span>
+              <span class="navi-label">About</span>
+              <span class="navi-sub">How We Build In Public</span>
+            </a>
+          </li>
+          <li>
+            <a href="#legal" data-route="legal" class="navi-link">
+              <span class="navi-num">05</span>
+              <span class="navi-label">Security &amp; License</span>
+              <span class="navi-sub">MIT, Copyright &amp; Privacy</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div class="ui-navi-footer">
+        <div class="navi-meta">
+          <span class="mono-tag">SHARE ON LINKEDIN &amp; CO-BUILD IN OPEN SOURCE</span>
+        </div>
+        <div class="navi-links">
+          <a href="https://github.com/kaushalboii/what-can-we-create-next" target="_blank" rel="noopener noreferrer">GITHUB</a>
+          <a href="#legal" data-route="legal">SECURITY</a>
+          <a href="#legal" data-route="legal">MIT LICENSE</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Bleed WebGL 3D Canvas -->
+  <canvas id="js-back" class="webgl-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main SPA Views -->
+  <main id="js-main" class="sc-main">
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section data-page="home" class="page-view is-active">
+      <!-- Hero Stage -->
+      <div class="ph st js-iv" id="home-hero">
+        <div class="ph-lead clip-y js-iv">
+          <p class="f-s">
+            <span class="o"><span class="t">An interactive open-source lab</span></span>
+            <span class="o"><span class="t">collecting ideas from LinkedIn &amp; beyond</span></span>
+          </p>
+        </div>
+
+        <div class="ph-body">
+          <h1 class="site-title serif" aria-label="What can we build next">
+            <span class="clip-line"><span class="w js-iv">What</span></span>
+            <span class="clip-line"><span class="w js-iv">can</span> <span class="w js-iv">we</span></span>
+            <span class="clip-line"><span class="w italic-accent js-iv">build</span></span>
+            <span class="clip-line"><span class="w js-iv">next</span></span>
+          </h1>
+          <div class="hero-actions js-iv">
+            <a href="#studio-inline" class="pill-btn primary" id="js-jump-studio" data-cursor="START">
+              <span>Start Interactive Pitch</span>
+              <span class="ball" aria-hidden="true"></span>
+            </a>
+            <a href="#blueprints" data-route="blueprints" class="pill-btn ghost" data-cursor="VIEW">
+              <span>Explore Seed Ideas</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editorial Intro -->
+      <div class="pb st js-iv">
+        <div class="intro-wrap">
+          <p class="intro serif js-iv">
+            Instead of boring survey forms, shape your next open-source website, app, or system through a live creative conversation.
+          </p>
+          <p class="intro-sub js-iv">
+            Pick chips, describe the problem, tune the architecture, and generate an open-source blueprint ready for GitHub &amp; LinkedIn collaboration.
+          </p>
+        </div>
+      </div>
+
+      <!-- Inline Interactive Conversational Studio Section -->
+      <section class="studio-section st" id="studio-inline" aria-labelledby="studio-heading">
+        <div class="section-meta body js-iv">
+          <div class="hr"><div></div></div>
+          <div class="meta-row">
+            <span class="mono-tag">01 / INTERACTIVE REQUIREMENT STUDIO</span>
+            <button type="button" class="link-inline" data-route="studio">OPEN FULLSCREEN STUDIO -&gt;</button>
+          </div>
+        </div>
+
+        <div class="studio-grid body">
+          <div class="studio-left">
+            <h2 id="studio-heading" class="h2 serif js-iv">
+              Tell us what should <span class="italic-accent">exist</span> next.
+            </h2>
+            <p class="studio-desc js-iv">
+              Every answer updates the live project blueprint and ripples through the 3D WebGL space. Zero tracking cookies, zero forced sign-up.
+            </p>
+            <div class="studio-stats js-iv">
+              <div class="stat-pill">
+                <span class="stat-label">MODE</span>
+                <span class="stat-val" id="js-inline-step-label">STEP 1 OF 6</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-label">LICENSE</span>
+                <span class="stat-val">MIT / OPEN</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-label">STORAGE</span>
+                <span class="stat-val">LOCAL DRAFT + GH</span>
+              </div>
+            </div>
+
+            <!-- Live Preview Blueprint Mini-Card -->
+            <aside class="blueprint-mini glass-card js-iv" aria-label="Live Blueprint Summary">
+              <div class="bp-head">
+                <span class="mono-tag">LIVE BLUEPRINT SPEC</span>
+                <span class="bp-badge" id="js-mini-category">UNASSIGNED</span>
+              </div>
+              <h3 class="bp-title" id="js-mini-title">Untitled Open-Source Concept</h3>
+              <p class="bp-summary" id="js-mini-problem">Answer the prompts in the studio to watch your specification assemble in real time.</p>
+              <div class="bp-tags" id="js-mini-tags"></div>
+              <div class="bp-footer">
+                <span class="mono-tag" id="js-mini-scope">SCOPE: TBD</span>
+                <button type="button" class="mini-reset" id="js-reset-draft">Reset Draft</button>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Conversational Chat Mount -->
+          <div class="studio-right">
+            <div class="chat-shell glass-card" id="js-chat-mount-home"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Garden Eight Style Marquee Showcase ("Open-Source Seeds") -->
+      <section class="marquee-section st" aria-labelledby="marquee-heading">
+        <div class="section-meta body js-iv">
+          <div class="hr"><div></div></div>
+          <div class="meta-row">
+            <span class="mono-tag" id="marquee-heading">02 / CLICK ANY ARCHETYPE TO REMIX IN STUDIO</span>
+            <a href="#blueprints" data-route="blueprints" class="link-inline">ALL BLUEPRINTS -&gt;</a>
+          </div>
+        </div>
+
+        <div class="pickup-wrap" id="js-marquee-list">
+          <!-- Populated dynamically from blueprints.js -->
+        </div>
+      </section>
+
+      <!-- Dark Contrast Manifesto Footer (data-bg="black") -->
+      <footer class="pf st" data-bg-trigger="black">
+        <div class="pf-body body">
+          <div class="pf-top-row">
+            <span class="mono-tag">03 / BUILD IN PUBLIC</span>
+            <button type="button" class="ui-btn-ghost" id="js-scroll-top">TOP</button>
+          </div>
+
+          <div class="pf-manifesto js-iv">
+            <h2 class="h1-footer serif">
+              Curious minds <span class="italic-accent">ship</span> open tools.
+            </h2>
+          </div>
+
+          <div class="pf-cols">
+            <div class="pf-col">
+              <p class="pf-lead">
+                Our goal is simple: skip static Google Forms and co-design websites, developer apps, and intelligent systems transparently with contributors from LinkedIn, GitHub, and X.
+              </p>
+              <div class="pf-actions">
+                <a href="#about" data-route="about" class="ui-link-ball">
+                  <span>ABOUT THE LAB</span>
+                  <span class="ball" aria-hidden="true"></span>
+                </a>
+                <a href="#legal" data-route="legal" class="ui-link-ball">
+                  <span>SECURITY &amp; LICENSE</span>
+                  <span class="ball" aria-hidden="true"></span>
+                </a>
+              </div>
+            </div>
+
+            <div class="pf-col pf-meta-grid">
+              <div class="meta-block">
+                <span class="mono-tag">SHARE THIS STUDIO</span>
+                <div class="share-row">
+                  <button type="button" class="share-chip" data-share="linkedin">LinkedIn</button>
+                  <button type="button" class="share-chip" data-share="x">X / Twitter</button>
+                  <button type="button" class="share-chip" id="js-copy-link">Copy URL</button>
+                </div>
+              </div>
+              <div class="meta-block">
+                <span class="mono-tag">REPOSITORY &amp; GOVERNANCE</span>
+                <ul class="footer-links">
+                  <li><a href="https://github.com/kaushalboii/what-can-we-create-next" target="_blank" rel="noopener noreferrer">GitHub Repo</a></li>
+                  <li><a href="https://github.com/kaushalboii/what-can-we-create-next/issues" target="_blank" rel="noopener noreferrer">Open Idea Issues</a></li>
+                  <li><a href="#legal" data-route="legal">MIT License &amp; Copyright</a></li>
+                  <li><a href="#legal" data-route="legal">Security Policy</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="hr light"><div></div></div>
+
+          <div class="sm-bar">
+            <div class="sm-brand serif">Build Next</div>
+            <div class="sm-copy mono-tag">&copy; 2026 KAUSHAL / WHAT CAN WE BUILD NEXT — MIT LICENSED OPEN SOURCE</div>
+            <div class="sm-badges">
+              <a href="#legal" data-route="legal">SECURITY.TXT</a>
+              <a href="#legal" data-route="legal">PRIVACY</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== VIEW: FULLSCREEN STUDIO ==================== -->
+    <section data-page="studio" class="page-view" hidden>
+      <div class="studio-fullscreen body">
+        <div class="studio-fs-header">
+          <div>
+            <span class="mono-tag">INTERACTIVE CONVERSATIONAL INTAKE</span>
+            <h1 class="h2 serif">Co-design your <span class="italic-accent">open-source</span> idea.</h1>
+          </div>
+          <a href="#home" data-route="home" class="pill-btn ghost">Back to Home</a>
+        </div>
+        <div class="studio-fs-grid">
+          <div class="chat-shell glass-card" id="js-chat-mount-full"></div>
+          <aside class="blueprint-full glass-card" id="js-blueprint-full"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: BLUEPRINTS ==================== -->
+    <section data-page="blueprints" class="page-view" hidden>
+      <div class="subpage body">
+        <div class="subpage-head">
+          <span class="mono-tag">COMMUNITY &amp; SEED ARCHETYPES</span>
+          <h1 class="h2 serif">Ideas waiting to be <span class="italic-accent">built</span>.</h1>
+          <p class="subpage-lead">
+            Live submissions from GitHub Issues combined with curated open-source seed prompts. Click any card to remix its architecture in the Interactive Studio.
+          </p>
+          <div class="filter-bar" id="js-blueprint-filters">
+            <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+            <button type="button" class="filter-pill" data-filter="Website / Web App">Websites</button>
+            <button type="button" class="filter-pill" data-filter="Mobile / Cross-Platform App">Apps</button>
+            <button type="button" class="filter-pill" data-filter="System / Infrastructure">Systems</button>
+            <button type="button" class="filter-pill" data-filter="AI / Agent Tool">AI Tools</button>
+          </div>
+        </div>
+        <div class="blueprint-grid" id="js-blueprints-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ABOUT ==================== -->
+    <section data-page="about" class="page-view" hidden>
+      <div class="subpage body">
+        <div class="subpage-head">
+          <span class="mono-tag">ABOUT THE INITIATIVE</span>
+          <h1 class="h2 serif">Why replace forms with an <span class="italic-accent">experience</span>?</h1>
+        </div>
+        <div class="about-grid">
+          <article class="glass-card about-card">
+            <span class="mono-tag">01 / THE PROBLEM</span>
+            <h3>Nobody enjoys cold survey links.</h3>
+            <p>When sharing an open-source call for ideas on LinkedIn, X, or Discord, traditional 15-field forms get abandoned in seconds. People want to feel the craft of the builder before sharing their requirements.</p>
+          </article>
+          <article class="glass-card about-card">
+            <span class="mono-tag">02 / THE STUDIO FLOW</span>
+            <h3>Conversational requirement capture.</h3>
+            <p>Visitors click expressive prompt pills or type naturally. Within 60 seconds, the studio turns rough thoughts into a structured technical spec—complete with recommended stack, scope, and license.</p>
+          </article>
+          <article class="glass-card about-card">
+            <span class="mono-tag">03 / ZERO-BACKEND OPENNESS</span>
+            <h3>GitHub Pages + GitHub Issues native.</h3>
+            <p>Everything runs client-side with no tracking cookies or secret servers. Submissions open pre-formatted GitHub Issues (or route to an optional webhook) so the entire community can vote, fork, and build together.</p>
+          </article>
+          <article class="glass-card about-card">
+            <span class="mono-tag">04 / DESIGN ETHOS</span>
+            <h3>Inspired by kinetic editorial WebGL.</h3>
+            <p>Crafted with a warm bone &amp; obsidian palette, procedural 3D faceted crystal geometry in Three.js, masked kinetic typography, and accessible keyboard-first interactions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: LEGAL & SECURITY ==================== -->
+    <section data-page="legal" class="page-view" hidden>
+      <div class="subpage body">
+        <div class="subpage-head">
+          <span class="mono-tag">GOVERNANCE, SECURITY &amp; LICENSING</span>
+          <h1 class="h2 serif">Built safe, <span class="italic-accent">transparent</span>, and open.</h1>
+        </div>
+        <div class="legal-stack">
+          <article class="glass-card legal-card">
+            <span class="mono-tag">LICENSE / MIT</span>
+            <h3>Open-Source MIT License</h3>
+            <p>Copyright &copy; 2026 Kaushal &amp; Contributors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies.</p>
+            <p class="legal-note">All 3D geometries, shaders, stylesheets, and application logic in this repository are original open-source implementations. Third-party dependencies (Three.js under MIT, Google Fonts under SIL OFL 1.1) retain their respective licenses.</p>
+          </article>
+
+          <article class="glass-card legal-card">
+            <span class="mono-tag">SECURITY / CLIENT-SIDE GUARANTEES</span>
+            <h3>Security Policy &amp; Zero-XSS Architecture</h3>
+            <ul class="legal-list">
+              <li><strong>Strict CSP:</strong> Enforces <code>default-src 'self'</code>, <code>object-src 'none'</code>, and zero inline script execution.</li>
+              <li><strong>DOM Safety:</strong> All user-entered idea text and GitHub API responses are rendered strictly via <code>textContent</code> and safe DOM constructors—never <code>innerHTML</code>.</li>
+              <li><strong>Zero Secret Exposure:</strong> No API keys, OAuth secrets, or private tokens exist anywhere in client assets.</li>
+              <li><strong>Input Validation &amp; Rate Limiting:</strong> Form inputs enforce strict character bounds, URL protocol checks (<code>https://</code> only), honeypot spam protection, and client-side cooldowns.</li>
+              <li><strong>Privacy First:</strong> Drafts live only in your browser's <code>localStorage</code> until you explicitly choose to publish to GitHub Issues or download your spec.</li>
+            </ul>
+            <p class="legal-note">Report security issues responsibly via <code>SECURITY.md</code> or GitHub Security Advisories in <code>kaushalboii/what-can-we-create-next</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Magnetic Cursor -->
+  <div class="ui-cursor" id="js-cursor" aria-hidden="true">
+    <div class="ui-cursor-ring">
+      <span class="ui-cursor-label" id="js-cursor-label"></span>
+      <svg viewBox="0 0 100 100" class="ui-cursor-arrow"><use href="#i-arrow" /></svg>
+    </div>
+  </div>
+
+  <!-- Circular Scroll Progress Button -->
+  <button type="button" class="ui-scroll" id="js-scroll-btn" aria-label="Scroll progress and quick scroll">
+    <svg viewBox="0 0 124 124" class="progress-svg" aria-hidden="true">
+      <circle cx="62" cy="62" r="58" class="progress-track" />
+      <circle cx="62" cy="62" r="58" class="progress-bar" id="js-scroll-progress" />
+    </svg>
+    <span class="scroll-arrow" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><use href="#i-arrow" /></svg>
+    </span>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="js-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>

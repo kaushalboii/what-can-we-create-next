@@ -1,0 +1,38 @@
+name: Open-Source Idea Blueprint
+description: Propose a website, app, or system we should build next in open source.
+title: "[Idea] "
+labels: ["community-idea", "blueprint"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Creation Category
+      options:
+        - Website / Web App
+        - Mobile / Cross-Platform App
+        - System / Infrastructure
+        - AI / Agent Tool
+        - Developer CLI / SDK
+        - Wild Experimental
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem & Audience
+      description: Who is this for and what pain point does it solve?
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Must-Have Features & Requirements
+      description: Key capabilities, workflows, or technical constraints.
+    validations:
+      required: true
+  - type: input
+    id: handle
+    attributes:
+      label: Contributor Attribution (Optional)
+      description: LinkedIn URL, GitHub handle, or X handle for credit.
+      placeholder: "@yourhandle or https://linkedin.com/in/yourname"
