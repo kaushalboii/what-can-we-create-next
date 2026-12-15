@@ -88,9 +88,9 @@ function bootstrap() {
     particleScene.setBloom(v);
     const pct = Math.round(v * 100);
     if (bloomSlider) bloomSlider.value = String(pct);
-    const stageName = pct < 25 ? 'DORMANT' : pct < 55 ? 'SPROUTING' : pct < 85 ? 'CANOPY' : 'FULL BLOSSOM';
-    if (bloomStageText) bloomStageText.textContent = `BLOOM: ${stageName} (${pct}%)`;
-    if (bloomBtnLabel) bloomBtnLabel.textContent = pct >= 90 ? 'Reset to Dormant' : 'Blossom 44K Points ->';
+    const stageName = pct < 25 ? 'DORMANT' : pct < 55 ? 'SPROUTING' : pct < 85 ? 'CANOPY' : 'FULL GROWTH';
+    if (bloomStageText) bloomStageText.textContent = `GROWTH: ${stageName} (${pct}%)`;
+    if (bloomBtnLabel) bloomBtnLabel.textContent = pct >= 90 ? 'Reset to Soil' : 'Grow Living Canopy ->';
   };
 
   if (bloomSlider) bloomSlider.addEventListener('input', () => applyBloom(Number(bloomSlider.value) / 100));

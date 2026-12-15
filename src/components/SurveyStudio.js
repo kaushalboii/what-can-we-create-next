@@ -1,5 +1,5 @@
 /**
- * Conversational Idea & Requirements Studio
+ * Natural Tactile Fieldbook Studio (No AI Bot Persona — Pure Human Requirement Intake)
  * Copyright (c) 2026 M Kaushal Maran & Contributors — MIT License
  */
 
@@ -8,66 +8,71 @@ import { CONFIG } from '../config.js';
 const STEPS = [
   {
     id: 'category',
-    label: 'STEP 1 OF 6',
-    prompt: 'Hey! Instead of a boring survey form, let’s co-design our next open-source build together. What kind of creation should we build next?',
-    placeholder: 'Or type a custom category (e.g., Browser Extension, Game Engine)...',
+    label: '01 / SEED TYPE',
+    prompt: 'What kind of open-source creation should we grow next?',
+    hint: 'Pick one or write your own idea format.',
+    placeholder: 'e.g., Browser Extension, Local Desktop App, Hardware Kit...',
     mode: 'single',
     chips: [
       'Website / Web App',
       'Mobile / Cross-Platform App',
       'System / Infrastructure',
-      'AI / Agent Tool',
       'Developer CLI / SDK',
-      'Wild Experimental'
+      'Creative WebGL Tool',
+      'Community Platform'
     ]
   },
   {
     id: 'problem',
-    label: 'STEP 2 OF 6',
-    prompt: 'Love that direction. Give it a working title or describe the exact pain point & audience in 1–2 sentences.',
-    placeholder: 'e.g., "PulseBoard — A zero-config privacy analytics dashboard for indie makers"',
+    label: '02 / THE FRICTION',
+    prompt: 'Who is it for, and what real-world problem does it solve?',
+    hint: 'Give it a working title and 1–2 sentences on why it should exist.',
+    placeholder: 'e.g., "QuietLog — A distraction-free study & reading journal with local Markdown sync"',
     mode: 'text',
     chips: [
-      'Interactive portfolio builder for creators & devs',
-      'Privacy-first study & habit tracker for students',
-      'Open-source webhook & API debugger in the browser',
-      'AI workflow visualizer for small engineering teams'
+      'Interactive portfolio builder for makers & designers',
+      'Offline-first habit & reading journal for students',
+      'Visual webhook & API inspector right in the browser',
+      'Lightweight sprint & changelog page for small teams'
     ]
   },
   {
     id: 'vibes',
-    label: 'STEP 3 OF 6',
-    prompt: 'What capabilities or aesthetic vibes matter most? Pick one or more chips (then hit Confirm), or type your own.',
-    placeholder: 'Add custom stack/vibe tags (comma-separated)...',
+    label: '03 / QUALITIES',
+    prompt: 'Which qualities or principles matter most in how it feels?',
+    hint: 'Select as many as fit, then press Continue.',
+    placeholder: 'Add any custom qualities (comma-separated)...',
     mode: 'multi',
     chips: [
-      '3D / WebGL',
-      'Local-First / Privacy',
-      'AI-Assisted',
+      'Fast & Lightweight',
+      'Local-First / Private',
+      'Tactile & Visual',
       'Real-Time Collab',
-      'Minimal & Fast',
-      'Data Visualization',
-      'Automation'
+      'Accessible',
+      'Zero Sign-Up',
+      'Keyboard-First'
     ]
   },
   {
     id: 'requirements',
-    label: 'STEP 4 OF 6',
-    prompt: 'What are the must-have features or technical requirements so we scope it cleanly?',
-    placeholder: 'e.g., Offline sync, keyboard shortcuts, export to Markdown, REST/GraphQL...',
+    label: '04 / CORE ROOTS',
+    prompt: 'What are the essential capabilities for version 1?',
+    hint: 'Keep it focused—what must work on day one?',
+    placeholder: 'e.g., Export to Markdown/JSON, offline IndexedDB, clean REST webhooks...',
     mode: 'text',
     chips: [
-      'Zero login required + instant local export',
-      'GitHub Actions / CLI automation support',
-      'Accessible keyboard-first UI + dark/light mode',
-      'Plugin architecture for community extensions'
+      'Instant local draft + 1-click export',
+      'GitHub Actions / CLI integration',
+      'Dark & light theme + reduced motion',
+      'Open plugin hooks for contributors'
     ]
   },
   {
     id: 'scope',
-    label: 'STEP 5 OF 6',
-    prompt: 'How ambitious should v1 be, and which open-source license fits best?',
-    placeholder: 'Or describe your preferred release scope & license...',
+    label: '05 / SCOPE & LICENSE',
+    prompt: 'How big should we scope the first release, and under which open license?',
+    hint: 'Choose a realistic starting footprint.',
+    placeholder: 'Or describe your preferred scope & license...',
     mode: 'single',
     chips: [
       'Weekend Prototype (MIT)',
@@ -78,13 +83,14 @@ const STEPS = [
   },
   {
     id: 'handle',
-    label: 'STEP 6 OF 6',
-    prompt: 'Last step! Drop your name, LinkedIn URL, or GitHub/X handle so we can credit you when we build it (or pick Anonymous).',
+    label: '06 / ATTRIBUTION',
+    prompt: 'How should we credit you when this gets built?',
+    hint: 'Optional — drop your name, LinkedIn link, or GitHub handle.',
     placeholder: 'e.g., @yourhandle or https://linkedin.com/in/yourname',
     mode: 'text',
     chips: [
       'Anonymous Contributor',
-      'Open to co-building & testing'
+      'Happy to test early builds'
     ]
   }
 ];
@@ -95,9 +101,7 @@ function sanitizeText(str, maxLen) {
 
 function deriveTitleAndProblem(raw, fallbackCat) {
   const clean = sanitizeText(raw, CONFIG.limits.maxInputLength);
-  if (!clean) {
-    return { title: `Untitled ${fallbackCat || 'Open-Source'} Concept`, problem: 'Awaiting problem statement.' };
-  }
+  if (!clean) return { title: `Untitled ${fallbackCat || 'Open-Source'} Concept`, problem: 'Awaiting problem statement.' };
   const split = clean.split(/\s+[—–-]\s+|:\s+/);
   if (split.length >= 2 && split[0].length <= 65) {
     return { title: split[0].slice(0, CONFIG.limits.maxTitleLength), problem: split.slice(1).join(' — ') };
@@ -118,15 +122,13 @@ export class ConversationalStudio {
 
     this.state = this._loadState();
     this.selectedMulti = new Set(this.state.answers.vibes || []);
-    this.isTyping = false;
   }
 
   _defaultState() {
     return {
       stepIndex: 0,
       completed: false,
-      answers: { category: '', title: '', problem: '', vibes: [], requirements: '', scope: '', handle: '' },
-      messages: [{ role: 'assistant', text: STEPS[0].prompt }]
+      answers: { category: '', title: '', problem: '', vibes: [], requirements: '', scope: '', handle: '' }
     };
   }
 
@@ -154,9 +156,21 @@ export class ConversationalStudio {
     this.selectedMulti.clear();
     this._saveState();
     this.onPulse(1.1);
-    this.onBloom(0.22);
+    this.onBloom(0.28);
     this.renderAll();
-    this.onToast('Studio draft reset');
+    this.onToast('Fieldbook cleared');
+  }
+
+  stepBack() {
+    if (this.state.completed) {
+      this.state.completed = false;
+      this.state.stepIndex = STEPS.length - 1;
+    } else if (this.state.stepIndex > 0) {
+      this.state.stepIndex -= 1;
+    }
+    this._saveState();
+    this.onBloom(Math.max(0.25, 0.28 + this.state.stepIndex * 0.14));
+    this.renderAll();
   }
 
   remixSeed(seed) {
@@ -171,19 +185,14 @@ export class ConversationalStudio {
         requirements: '',
         scope: '',
         handle: ''
-      },
-      messages: [
-        { role: 'assistant', text: `Remixing "${seed.title}" (${seed.category}).` },
-        { role: 'user', text: `${seed.title} — ${seed.problem}` },
-        { role: 'assistant', text: STEPS[3].prompt }
-      ]
+      }
     };
     this.selectedMulti = new Set(this.state.answers.vibes);
     this._saveState();
-    this.onPulse(1.3);
-    this.onBloom(0.68);
+    this.onPulse(1.2);
+    this.onBloom(0.7);
     this.renderAll();
-    this.onToast(`Loaded "${seed.title}" into Studio`);
+    this.onToast(`Loaded "${seed.title}" into Fieldbook`);
   }
 
   renderAll() {
@@ -196,13 +205,11 @@ export class ConversationalStudio {
     const cat = this.state.answers.category || '';
     const vibes = this.state.answers.vibes || [];
     const stack = [];
-    if (cat.includes('Website') || vibes.includes('3D / WebGL')) stack.push('TypeScript / Three.js / GLSL');
+    if (cat.includes('Website') || cat.includes('WebGL') || vibes.includes('Tactile & Visual')) stack.push('Vanilla ES / Three.js / GLSL');
     if (cat.includes('Mobile')) stack.push('React Native or PWA');
-    if (cat.includes('System')) stack.push('Go / Rust / Docker + OpenTelemetry');
-    if (cat.includes('AI')) stack.push('Python / TypeScript + MCP / LLM SDK');
+    if (cat.includes('System')) stack.push('Go / Rust / Docker');
     if (cat.includes('CLI')) stack.push('Node.js / Rust CLI');
-    if (vibes.includes('Local-First / Privacy')) stack.push('IndexedDB / CRDTs');
-    if (vibes.includes('Data Visualization')) stack.push('WebGL / Canvas2D');
+    if (vibes.includes('Local-First / Private')) stack.push('IndexedDB / CRDTs');
     if (stack.length === 0) stack.push('Modern Web Standards + GitHub Actions');
     return stack.join(' · ');
   }
@@ -214,18 +221,18 @@ export class ConversationalStudio {
       '',
       `- **Category:** ${a.category || 'TBD'}`,
       `- **Scope & License:** ${a.scope || 'MIT Open Source'}`,
-      `- **Vibes / Capabilities:** ${(a.vibes && a.vibes.length) ? a.vibes.join(', ') : 'TBD'}`,
+      `- **Qualities:** ${(a.vibes && a.vibes.length) ? a.vibes.join(', ') : 'TBD'}`,
       `- **Suggested Stack:** ${this._suggestStack()}`,
       `- **Contributor:** ${a.handle || 'Anonymous'}`,
       '',
       '## Problem & Audience',
       a.problem || 'TBD',
       '',
-      '## Must-Have Requirements',
+      '## Core Requirements (v1)',
       a.requirements || 'TBD',
       '',
       '---',
-      `_Generated via [What Can We Build Next?](${CONFIG.siteUrl})_`
+      `_Captured via [What Can We Build Next?](${CONFIG.siteUrl})_`
     ].join('\n');
   }
 
@@ -255,7 +262,7 @@ export class ConversationalStudio {
   }
 
   async copyMarkdown() {
-    try { await navigator.clipboard.writeText(this.buildMarkdownSpec()); this.onToast('Blueprint Markdown copied to clipboard'); }
+    try { await navigator.clipboard.writeText(this.buildMarkdownSpec()); this.onToast('Blueprint copied to clipboard'); }
     catch { this.onToast('Clipboard unavailable — use Download Spec'); }
   }
 
@@ -263,26 +270,9 @@ export class ConversationalStudio {
     window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(CONFIG.siteUrl)}`, '_blank', 'noopener,noreferrer');
   }
 
-  async submitOptionalWebhook(honeypotValue) {
-    if (honeypotValue) return;
-    if (!CONFIG.optionalWebhookUrl || !CONFIG.optionalWebhookUrl.startsWith('https://')) { this.openGitHubIssue(); return; }
-    const now = Date.now();
-    if (now - this.lastSubmitAt < CONFIG.limits.submitCooldownMs) { this.onToast('Please wait a few seconds before submitting again'); return; }
-    this.lastSubmitAt = now;
-    try {
-      const res = await fetch(CONFIG.optionalWebhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...this.state.answers, suggestedStack: this._suggestStack(), source: CONFIG.siteUrl })
-      });
-      if (!res.ok) throw new Error('Webhook failed');
-      this.onToast('Blueprint submitted! Thank you.');
-    } catch { this.onToast('Webhook unreachable — opening GitHub Issue fallback'); this.openGitHubIssue(); }
-  }
-
   _advance(rawValue) {
     const step = STEPS[this.state.stepIndex];
-    if (!step || this.isTyping) return;
+    if (!step) return;
     const clean = sanitizeText(rawValue, CONFIG.limits.maxInputLength);
     if (!clean) return;
 
@@ -297,40 +287,29 @@ export class ConversationalStudio {
     else if (step.id === 'scope') this.state.answers.scope = clean;
     else if (step.id === 'handle') this.state.answers.handle = clean.slice(0, CONFIG.limits.maxHandleLength);
 
-    this.state.messages.push({ role: 'user', text: clean });
     this.selectedMulti.clear();
-    this.onPulse(1.0);
+    this.onPulse(1.1);
 
     const nextIndex = this.state.stepIndex + 1;
-    this.isTyping = true;
+    if (nextIndex < STEPS.length) {
+      this.state.stepIndex = nextIndex;
+      this.onBloom(Math.min(0.92, 0.28 + nextIndex * 0.14));
+    } else {
+      this.state.completed = true;
+      this.onBloom(1.0);
+    }
     this._saveState();
     this.renderAll();
-
-    window.setTimeout(() => {
-      this.isTyping = false;
-      if (nextIndex < STEPS.length) {
-        this.state.stepIndex = nextIndex;
-        this.state.messages.push({ role: 'assistant', text: STEPS[nextIndex].prompt });
-        this.onBloom(Math.min(0.9, 0.22 + nextIndex * 0.14));
-      } else {
-        this.state.completed = true;
-        this.state.messages.push({ role: 'assistant', text: 'Your open-source blueprint is ready! Review the spec below, submit it straight as a GitHub Issue, download it, or share on LinkedIn.', isBlueprintCard: true });
-        this.onBloom(1.0);
-        this.onPulse(1.5);
-      }
-      this._saveState();
-      this.renderAll();
-    }, 340);
   }
 
   _renderMiniPreview() {
     if (!this.miniElements) return;
     const a = this.state.answers;
     const step = STEPS[this.state.stepIndex];
-    if (this.miniElements.stepLabel) this.miniElements.stepLabel.textContent = this.state.completed ? 'COMPLETE / READY' : step.label;
+    if (this.miniElements.stepLabel) this.miniElements.stepLabel.textContent = this.state.completed ? 'READY TO SHARE' : step.label;
     if (this.miniElements.category) this.miniElements.category.textContent = a.category || 'UNASSIGNED';
     if (this.miniElements.title) this.miniElements.title.textContent = a.title || 'Untitled Open-Source Concept';
-    if (this.miniElements.problem) this.miniElements.problem.textContent = a.problem || 'Answer the prompts in the studio to watch your specification assemble in real time.';
+    if (this.miniElements.problem) this.miniElements.problem.textContent = a.problem || 'Select cards or write notes in the fieldbook to shape your open-source spec live.';
     if (this.miniElements.scope) this.miniElements.scope.textContent = `SCOPE: ${a.scope || 'TBD'}`;
     if (this.miniElements.tags) {
       this.miniElements.tags.replaceChildren();
@@ -356,8 +335,8 @@ export class ConversationalStudio {
     ul.className = 'bp-spec-list';
     [
       ['Problem', a.problem || '—'],
-      ['Vibes / Capabilities', (a.vibes && a.vibes.length) ? a.vibes.join(', ') : '—'],
-      ['Requirements', a.requirements || '—'],
+      ['Qualities', (a.vibes && a.vibes.length) ? a.vibes.join(', ') : '—'],
+      ['Core v1 Roots', a.requirements || '—'],
       ['Suggested Stack', this._suggestStack()],
       ['Contributor', a.handle || 'Anonymous']
     ].forEach(([k, v]) => {
@@ -381,7 +360,7 @@ export class ConversationalStudio {
       return b;
     };
     row.append(
-      mkBtn('Submit via GitHub Issue', true, () => this.openGitHubIssue()),
+      mkBtn('Publish via GitHub Issue', true, () => this.openGitHubIssue()),
       mkBtn('Download .MD', false, () => this.downloadSpec('md')),
       mkBtn('Download .JSON', false, () => this.downloadSpec('json')),
       mkBtn('Copy Spec', false, () => this.copyMarkdown()),
@@ -398,11 +377,11 @@ export class ConversationalStudio {
     head.className = 'bp-head';
     const label = document.createElement('span');
     label.className = 'mono-tag';
-    label.textContent = 'LIVE ARCHITECTURAL BLUEPRINT';
+    label.textContent = 'LIVE FIELDBOOK BLUEPRINT';
     const resetBtn = document.createElement('button');
     resetBtn.type = 'button';
     resetBtn.className = 'mini-reset';
-    resetBtn.textContent = 'Reset Draft';
+    resetBtn.textContent = 'Clear Draft';
     resetBtn.addEventListener('click', () => this.reset());
     head.append(label, resetBtn);
     this.fullBlueprintMount.append(head, this._createBlueprintNode());
@@ -410,29 +389,17 @@ export class ConversationalStudio {
 
   _renderInto(container) {
     container.replaceChildren();
+
+    // Top Progress Bar & Navigation
     const topbar = document.createElement('div');
     topbar.className = 'chat-topbar';
-    const persona = document.createElement('div');
-    persona.className = 'chat-persona';
-    const avatar = document.createElement('div');
-    avatar.className = 'chat-avatar';
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 54 54');
-    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', '#i-spark');
-    svg.appendChild(use);
-    avatar.appendChild(svg);
 
-    const meta = document.createElement('div');
-    const name = document.createElement('div');
-    name.style.fontWeight = '500';
-    name.style.fontSize = '0.9rem';
-    name.textContent = 'Spark / Studio Guide';
-    const sub = document.createElement('div');
-    sub.className = 'mono-tag';
-    sub.textContent = this.state.completed ? 'BLUEPRINT COMPLETE' : STEPS[this.state.stepIndex].label;
-    meta.append(name, sub);
-    persona.append(avatar, meta);
+    const left = document.createElement('div');
+    left.className = 'fieldbook-head-meta';
+    const stepTag = document.createElement('span');
+    stepTag.className = 'mono-tag';
+    stepTag.textContent = this.state.completed ? 'COMPLETE / BLUEPRINT READY' : STEPS[this.state.stepIndex].label;
+    left.appendChild(stepTag);
 
     const dots = document.createElement('div');
     dots.className = 'chat-step-dots';
@@ -443,97 +410,93 @@ export class ConversationalStudio {
       else if (idx === this.state.stepIndex) dot.classList.add('is-current');
       dots.appendChild(dot);
     });
-    topbar.append(persona, dots);
+    topbar.append(left, dots);
 
-    const msgWrap = document.createElement('div');
-    msgWrap.className = 'chat-messages';
-    this.state.messages.forEach((m) => {
-      const row = document.createElement('div');
-      row.className = `chat-msg ${m.role === 'user' ? 'is-user' : 'is-assistant'}`;
-      const bubble = document.createElement('div');
-      bubble.className = 'chat-bubble';
-      bubble.textContent = m.text;
-      row.appendChild(bubble);
-      msgWrap.appendChild(row);
-      if (m.isBlueprintCard) msgWrap.appendChild(this._createBlueprintNode());
-    });
+    // Body: Active Natural Prompt + Interactive Option Cards OR Completed Blueprint
+    const body = document.createElement('div');
+    body.className = 'fieldbook-body';
 
-    if (this.isTyping) {
-      const typingRow = document.createElement('div');
-      typingRow.className = 'chat-msg is-assistant';
-      const bubble = document.createElement('div');
-      bubble.className = 'chat-bubble';
-      const dotsAnim = document.createElement('div');
-      dotsAnim.className = 'chat-typing';
-      dotsAnim.append(document.createElement('span'), document.createElement('span'), document.createElement('span'));
-      bubble.appendChild(dotsAnim);
-      typingRow.appendChild(bubble);
-      msgWrap.appendChild(typingRow);
+    if (this.state.completed) {
+      const doneTitle = document.createElement('h3');
+      doneTitle.className = 'fieldbook-prompt serif';
+      doneTitle.textContent = 'Your open-source blueprint is ready to plant.';
+
+      const doneSub = document.createElement('p');
+      doneSub.className = 'fieldbook-hint';
+      doneSub.textContent = 'Review your specification below, publish directly as a GitHub Issue, download locally, or start a fresh pitch.';
+
+      const actions = document.createElement('div');
+      actions.className = 'fieldbook-nav-row';
+      const backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.className = 'mini-reset';
+      backBtn.textContent = '<- Edit Last Answer';
+      backBtn.addEventListener('click', () => this.stepBack());
+
+      const freshBtn = document.createElement('button');
+      freshBtn.type = 'button';
+      freshBtn.className = 'qa-confirm-btn';
+      freshBtn.textContent = 'Pitch Another Idea';
+      freshBtn.addEventListener('click', () => this.reset());
+      actions.append(backBtn, freshBtn);
+
+      body.append(doneTitle, doneSub, this._createBlueprintNode(), actions);
+      container.append(topbar, body);
+      return;
     }
 
     const step = STEPS[this.state.stepIndex];
-    const qaBar = document.createElement('div');
-    qaBar.className = 'chat-qa-bar';
-    if (!this.state.completed && step) {
-      const hintRow = document.createElement('div');
-      hintRow.className = 'qa-hint-row';
-      const hint = document.createElement('span');
-      hint.className = 'mono-tag';
-      hint.textContent = step.mode === 'multi' ? 'SELECT ONE OR MORE, THEN CONFIRM' : 'QUICK PICKS (OR TYPE BELOW)';
-      hintRow.appendChild(hint);
-      if (this.state.stepIndex > 0) {
-        const restartBtn = document.createElement('button');
-        restartBtn.type = 'button';
-        restartBtn.className = 'mini-reset';
-        restartBtn.textContent = 'Start Over';
-        restartBtn.addEventListener('click', () => this.reset());
-        hintRow.appendChild(restartBtn);
-      }
 
-      const chipsWrap = document.createElement('div');
-      chipsWrap.className = 'qa-chips';
-      step.chips.forEach((chipText) => {
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'qa-chip';
-        chip.textContent = chipText;
-        if (step.mode === 'multi' && this.selectedMulti.has(chipText)) chip.classList.add('is-selected');
-        chip.addEventListener('click', () => {
-          if (step.mode === 'multi') {
-            if (this.selectedMulti.has(chipText)) this.selectedMulti.delete(chipText);
-            else this.selectedMulti.add(chipText);
-            this._renderInto(container);
-          } else this._advance(chipText);
-        });
-        chipsWrap.appendChild(chip);
+    // Summary breadcrumb of already-answered fields
+    const historyTrail = document.createElement('div');
+    historyTrail.className = 'fieldbook-trail';
+    const a = this.state.answers;
+    [
+      a.category && `Type: ${a.category}`,
+      a.title && `Idea: ${a.title}`,
+      a.vibes.length && `Qualities: ${a.vibes.join(', ')}`,
+      a.requirements && `v1: ${a.requirements.slice(0, 44)}`,
+      a.scope && `Scope: ${a.scope}`
+    ].filter(Boolean).forEach((entry) => {
+      const pill = document.createElement('span');
+      pill.className = 'trail-pill';
+      pill.textContent = entry;
+      historyTrail.appendChild(pill);
+    });
+
+    const promptEl = document.createElement('h3');
+    promptEl.className = 'fieldbook-prompt serif';
+    promptEl.textContent = step.prompt;
+
+    const hintEl = document.createElement('p');
+    hintEl.className = 'fieldbook-hint';
+    hintEl.textContent = step.hint;
+
+    const chipsWrap = document.createElement('div');
+    chipsWrap.className = 'fieldbook-grid';
+    step.chips.forEach((chipText) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'fieldbook-option js-disintegrate';
+      card.textContent = chipText;
+      if (step.mode === 'multi' && this.selectedMulti.has(chipText)) card.classList.add('is-selected');
+      card.addEventListener('click', () => {
+        if (step.mode === 'multi') {
+          if (this.selectedMulti.has(chipText)) this.selectedMulti.delete(chipText);
+          else this.selectedMulti.add(chipText);
+          this.onPulse(0.7);
+          this._renderInto(container);
+        } else {
+          this._advance(chipText);
+        }
       });
-      qaBar.append(hintRow, chipsWrap);
+      chipsWrap.appendChild(card);
+    });
 
-      if (step.mode === 'multi' && this.selectedMulti.size > 0) {
-        const confirmBtn = document.createElement('button');
-        confirmBtn.type = 'button';
-        confirmBtn.className = 'qa-confirm-btn';
-        confirmBtn.textContent = `Confirm (${this.selectedMulti.size}) ->`;
-        confirmBtn.addEventListener('click', () => this._advance(Array.from(this.selectedMulti).join(', ')));
-        qaBar.appendChild(confirmBtn);
-      }
-    } else {
-      const doneRow = document.createElement('div');
-      doneRow.className = 'qa-hint-row';
-      const doneLabel = document.createElement('span');
-      doneLabel.className = 'mono-tag';
-      doneLabel.textContent = 'READY TO PUBLISH OR PITCH ANOTHER IDEA';
-      const newBtn = document.createElement('button');
-      newBtn.type = 'button';
-      newBtn.className = 'qa-confirm-btn';
-      newBtn.textContent = 'Pitch Another Idea';
-      newBtn.addEventListener('click', () => this.reset());
-      doneRow.append(doneLabel, newBtn);
-      qaBar.appendChild(doneRow);
-    }
-
+    // Free-form natural input composer
     const composer = document.createElement('form');
-    composer.className = 'chat-composer';
+    composer.className = 'fieldbook-composer';
+
     const hp = document.createElement('input');
     hp.type = 'text';
     hp.name = 'company_website';
@@ -546,16 +509,14 @@ export class ConversationalStudio {
     inputWrap.className = 'chat-input-wrap';
     const textarea = document.createElement('textarea');
     textarea.className = 'chat-textarea';
-    textarea.rows = 1;
+    textarea.rows = 2;
     textarea.maxLength = CONFIG.limits.maxInputLength;
-    textarea.placeholder = this.state.completed ? 'Blueprint complete — click "Pitch Another Idea" to start a fresh one.' : (step ? step.placeholder : 'Type your answer...');
-    textarea.disabled = this.state.completed;
+    textarea.placeholder = step.placeholder;
 
     const sendBtn = document.createElement('button');
     sendBtn.type = 'submit';
     sendBtn.className = 'chat-send-btn';
-    sendBtn.setAttribute('aria-label', 'Send response');
-    sendBtn.disabled = this.state.completed;
+    sendBtn.setAttribute('aria-label', 'Save and continue');
     const arrowSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     arrowSvg.setAttribute('viewBox', '0 0 100 100');
     const arrowUse = document.createElementNS('http://www.w3.org/2000/svg', 'use');
@@ -569,6 +530,10 @@ export class ConversationalStudio {
     composer.addEventListener('submit', (e) => {
       e.preventDefault();
       if (hp.value) return;
+      if (step.mode === 'multi' && !textarea.value.trim() && this.selectedMulti.size > 0) {
+        this._advance(Array.from(this.selectedMulti).join(', '));
+        return;
+      }
       const val = textarea.value;
       textarea.value = '';
       this._advance(val);
@@ -576,7 +541,30 @@ export class ConversationalStudio {
 
     inputWrap.append(textarea, sendBtn);
     composer.append(hp, inputWrap);
-    container.append(topbar, msgWrap, qaBar, composer);
-    requestAnimationFrame(() => { msgWrap.scrollTop = msgWrap.scrollHeight; });
+
+    const navRow = document.createElement('div');
+    navRow.className = 'fieldbook-nav-row';
+    if (this.state.stepIndex > 0) {
+      const backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.className = 'mini-reset';
+      backBtn.textContent = '<- Previous';
+      backBtn.addEventListener('click', () => this.stepBack());
+      navRow.appendChild(backBtn);
+    } else {
+      navRow.appendChild(document.createElement('span'));
+    }
+
+    if (step.mode === 'multi' && this.selectedMulti.size > 0) {
+      const confirmBtn = document.createElement('button');
+      confirmBtn.type = 'button';
+      confirmBtn.className = 'qa-confirm-btn';
+      confirmBtn.textContent = `Continue (${this.selectedMulti.size} selected) ->`;
+      confirmBtn.addEventListener('click', () => this._advance(Array.from(this.selectedMulti).join(', ')));
+      navRow.appendChild(confirmBtn);
+    }
+
+    body.append(historyTrail, promptEl, hintEl, chipsWrap, composer, navRow);
+    container.append(topbar, body);
   }
 }

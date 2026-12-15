@@ -764,9 +764,84 @@ html:not(.is-loading-a) .bloom-hud,
 .chat-shell {
   display: flex;
   flex-direction: column;
-  min-height: 620px;
-  max-height: 760px;
+  min-height: 520px;
   overflow: hidden;
+}
+
+.fieldbook-head-meta { display: flex; align-items: center; gap: 0.75rem; }
+
+.fieldbook-body {
+  padding: 1.6rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  flex: 1;
+}
+
+.fieldbook-trail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.trail-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(30, 31, 31, 0.16);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.fieldbook-prompt {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  line-height: 1.12;
+}
+
+.fieldbook-hint {
+  margin: 0;
+  color: var(--col-gray);
+  font-size: 0.94rem;
+}
+
+.fieldbook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 0.6rem;
+}
+
+.fieldbook-option {
+  border: 1px solid rgba(30, 31, 31, 0.22);
+  background: rgba(255, 255, 255, 0.36);
+  border-radius: 14px;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.86rem;
+  text-align: left;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-expo);
+}
+
+.fieldbook-option:hover {
+  border-color: var(--col-orange);
+  transform: translateY(-2px);
+}
+
+.fieldbook-option.is-selected {
+  background: var(--col-black);
+  color: var(--col-white);
+  border-color: var(--col-black);
+}
+
+.fieldbook-composer {
+  margin-top: auto;
+}
+
+.fieldbook-nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.35rem;
 }
 
 .chat-topbar {

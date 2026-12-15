@@ -4,11 +4,10 @@
  */
 
 export const CONFIG = Object.freeze({
-  brandName: 'Build Next',
+  brandName: 'What Next',
   repoOwner: 'kaushalboii',
   repoName: 'what-can-we-create-next',
   siteUrl: 'https://kaushalboii.github.io/what-can-we-create-next/',
-  contactEmail: 'kaushalmaran@gmail.com',
   githubUrl: 'https://github.com/kaushalboii/what-can-we-create-next',
   linkedinUrl: 'https://www.linkedin.com/',
   pointCount: 44000,
@@ -20,5 +19,5 @@ export const CONFIG = Object.freeze({
     maxHandleLength: 80,
     submitCooldownMs: 8000
   },
-  storageKey: 'buildnext_studio_draft_v1'
+  storageKey: 'whatnext_fieldbook_draft_v2'
 });

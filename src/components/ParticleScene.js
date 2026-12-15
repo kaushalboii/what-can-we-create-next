@@ -1,17 +1,17 @@
 /**
- * 44,000-Point Three.js GLSL Morphing Scene (Pure Mathematical Code)
+ * Real-Time Natural 44,000-Point WebGL Scene (Rain Ripples + Wind Gusts)
  * Copyright (c) 2026 M Kaushal Maran & Contributors — MIT License
  *
- * Morphs 44,000 GPU points across 5 chapters:
- *   0: Dormant Mind + Bare Fractal Tree
- *   1: Living Botanical Canopy + Fibonacci Idea Globe
- *   2: Double-Helix DNA Idea Waveform (uTurbulence reactive to scroll velocity)
- *   3: Receding 3D Vertebral Backbone Tunnel
- *   4: Exact Screen-Space Rectangular Particle Outline around Contact/Action Box
+ * Pure mathematical particle physics in GLSL:
+ *   - Stage 0: Quiet Rolling Soil & Dormant Seed
+ *   - Stage 1: Sprouting Living Tree & Wildflower Canopy (with real-time wind gusts)
+ *   - Stage 2: Natural Water Pond Surface (reacts in real-time to click/pointer/survey ripples!)
+ *   - Stage 3: Drifting Dandelion / Flock Murmuration
+ *   - Stage 4: Fireflies Framing the Collaboration Hearth
  */
 
 import { CONFIG } from '../config.js';
-import { generateMorphTargets } from '../utils/pointSamplers.js';
+import { generateNaturalTargets } from '../utils/pointSamplers.js';
 
 const THREE_CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 
@@ -25,12 +25,13 @@ const VERTEX_SHADER = `
   attribute float aPhase;
 
   uniform float uTime;
-  uniform float uStage;       // 0.0 -> 4.0 continuous morph stage
-  uniform float uBloom;       // 0.0 -> 1.0 botanical vibrancy
-  uniform float uTurbulence;  // reactive to scroll velocity & interaction pulse
+  uniform float uStage;
+  uniform float uBloom;
+  uniform float uWind;
   uniform vec2 uMouse;
-  uniform vec2 uFrameCenter;  // world XY center of contact frame
-  uniform vec2 uFrameSize;    // world WH size of contact frame
+  uniform vec4 uRipple;       // xy = origin in world XZ, z = startTime, w = strength
+  uniform vec2 uFrameCenter;
+  uniform vec2 uFrameSize;
   uniform float uIsDark;
   uniform float uPixelRatio;
 
@@ -57,43 +58,47 @@ const VERTEX_SHADER = `
   void main() {
     vec3 basePos = getStagePos(uStage);
 
-    // Scroll-velocity turbulence + subtle organic breathing
-    float wave = sin(uTime * 1.4 + aPhase + basePos.y * 1.8);
-    float swirl = cos(uTime * 1.1 + aPhase * 1.3 + basePos.x * 1.6);
-    float frameDampen = 1.0 - smoothstep(3.4, 4.0, uStage) * 0.82;
+    // Real-time natural wind gust sweeping across canopy & murmuration
+    float gust = sin(uTime * 1.15 - basePos.x * 0.85 + aPhase * 0.4);
+    float breezeAmp = (0.025 + uWind * 0.14) * (1.0 - smoothstep(3.2, 4.0, uStage) * 0.75);
+    basePos.x += gust * breezeAmp * max(0.0, basePos.y + 0.9) * 0.45;
+    basePos.z += cos(uTime * 0.9 + aPhase + basePos.y) * breezeAmp * 0.35;
 
-    basePos.x += wave * (0.025 + uTurbulence * 0.28) * frameDampen;
-    basePos.y += swirl * (0.025 + uTurbulence * 0.28) * frameDampen;
-    basePos.z += sin(uTime * 0.9 + aPhase) * (0.03 + uTurbulence * 0.32) * frameDampen;
+    // Real-time concentric water ripple propagation (strongest around Stage 2 pond, felt gently everywhere)
+    float rAge = max(0.0, uTime - uRipple.z);
+    float dist = length(basePos.xz - uRipple.xy);
+    float ringFront = rAge * 3.2;
+    float rippleEnv = exp(-abs(dist - ringFront) * 1.8) * exp(-rAge * 0.85) * uRipple.w;
+    float pondWeight = 0.25 + 0.85 * (1.0 - abs(clamp(uStage - 2.0, -1.0, 1.0)));
+    basePos.y += sin((dist - ringFront) * 9.0) * 0.22 * rippleEnv * pondWeight;
 
-    // Gentle pointer parallax
-    basePos.x += uMouse.x * 0.32 * frameDampen;
-    basePos.y += uMouse.y * 0.22 * frameDampen;
+    // Natural pointer breeze deflection
+    basePos.x += uMouse.x * 0.26 * (1.0 - smoothstep(3.3, 4.0, uStage) * 0.8);
+    basePos.y += uMouse.y * 0.18 * (1.0 - smoothstep(3.3, 4.0, uStage) * 0.8);
 
-    // Color blending: Dormant -> Blossom -> Coral/Bone (DNA/Backbone/Frame)
-    vec3 darkAccent = vec3(0.8588, 0.8392, 0.8157);
-    vec3 coralAccent = vec3(0.8627, 0.3372, 0.2823);
+    // Natural organic color transitions (no harsh neon)
+    vec3 foliage = mix(aCol0, aCol1, clamp(uBloom + smoothstep(0.15, 0.95, uStage) * 0.75, 0.0, 1.0));
+    vec3 waterCol = mix(vec3(0.24, 0.36, 0.38), vec3(0.42, 0.58, 0.54), clamp(rippleEnv * 2.5 + 0.3, 0.0, 1.0));
+    vec3 seedFlock = mix(vec3(0.32, 0.38, 0.28), vec3(0.92, 0.84, 0.62), step(0.65, fract(aPhase)));
+    vec3 fireflyCol = mix(vec3(0.86, 0.82, 0.74), vec3(0.95, 0.66, 0.28), step(0.55, fract(aPhase)));
 
-    vec3 lifeCol = mix(aCol0, aCol1, clamp(uBloom + smoothstep(0.25, 1.1, uStage) * 0.7, 0.0, 1.0));
-    vec3 stageCol = lifeCol;
-
-    if (uStage >= 1.5) {
-      float techMix = smoothstep(1.5, 2.5, uStage);
-      vec3 dnaCol = mix(vec3(0.14, 0.15, 0.16), coralAccent, step(0.75, fract(aPhase)));
-      stageCol = mix(lifeCol, dnaCol, techMix);
+    vec3 col = foliage;
+    if (uStage >= 1.2 && uStage < 2.6) {
+      float wMix = 1.0 - abs(uStage - 2.0) / 0.8;
+      col = mix(foliage, waterCol, clamp(wMix, 0.0, 1.0));
+    } else if (uStage >= 2.4 && uStage < 3.4) {
+      col = mix(waterCol, seedFlock, smoothstep(2.4, 3.0, uStage));
     }
-    if (uStage >= 2.6 || uIsDark > 0.5) {
-      float darkMix = max(smoothstep(2.8, 3.6, uStage), uIsDark);
-      vec3 brightCol = mix(darkAccent, coralAccent, step(0.84, fract(aPhase)));
-      stageCol = mix(stageCol, brightCol, darkMix);
+    if (uStage >= 3.1 || uIsDark > 0.5) {
+      col = mix(col, fireflyCol, max(smoothstep(3.1, 3.8, uStage), uIsDark));
     }
 
-    vColor = stageCol;
-    vAlpha = 0.72 + 0.28 * sin(aPhase + uTime);
+    vColor = col;
+    vAlpha = 0.74 + 0.26 * sin(aPhase + uTime * 1.4);
 
     vec4 mvPos = modelViewMatrix * vec4(basePos, 1.0);
-    float size = (1.65 + uBloom * 0.65 + uTurbulence * 1.4) * uPixelRatio * (5.5 / max(1.0, -mvPos.z));
-    gl_PointSize = clamp(size, 1.2, 6.5);
+    float size = (1.65 + uBloom * 0.55 + rippleEnv * 1.8) * uPixelRatio * (5.4 / max(1.0, -mvPos.z));
+    gl_PointSize = clamp(size, 1.2, 6.2);
     gl_Position = projectionMatrix * mvPos;
   }
 `;
@@ -106,7 +111,7 @@ const FRAGMENT_SHADER = `
   void main() {
     float dist = length(gl_PointCoord - vec2(0.5));
     if (dist > 0.5) discard;
-    float soft = 1.0 - smoothstep(0.18, 0.5, dist);
+    float soft = 1.0 - smoothstep(0.15, 0.5, dist);
     gl_FragColor = vec4(vColor, soft * vAlpha);
   }
 `;
@@ -118,15 +123,16 @@ export class ParticleScene {
     this.mouse = { x: 0, y: 0, tx: 0, ty: 0 };
     this.scrollProgress = 0;
     this.scrollVelocity = 0;
-    this.bloomTarget = 0.25;
-    this.bloomCurrent = 0.25;
-    this.forcedStage = null; // null | 0..4
+    this.bloomTarget = 0.35;
+    this.bloomCurrent = 0.35;
+    this.forcedStage = null;
     this.stageCurrent = 0;
     this.activeBucket = 0;
     this.isDark = false;
     this.darkCurrent = 0;
-    this.pulseEnergy = 0;
     this.frameTargetEl = null;
+    this.rippleQueue = { x: 0, z: 0, time: -10, strength: 0 };
+    this.clockTime = 0;
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     window.addEventListener('pointermove', (e) => {
@@ -134,42 +140,41 @@ export class ParticleScene {
       this.mouse.ty = -(e.clientY / window.innerHeight) * 2 + 1;
     }, { passive: true });
 
+    window.addEventListener('pointerdown', (e) => {
+      const wx = ((e.clientX / window.innerWidth) * 2 - 1) * 3.0;
+      const wz = ((e.clientY / window.innerHeight) * 2 - 1) * 2.0;
+      this.dropRipple(wx, wz, 1.2);
+    }, { passive: true });
+
     this._init();
   }
 
-  bindFrameTarget(el) {
-    this.frameTargetEl = el;
-  }
+  bindFrameTarget(el) { this.frameTargetEl = el; }
 
   setScrollState({ progress, velocity }) {
     this.scrollProgress = Math.max(0, Math.min(1, progress));
-    this.scrollVelocity = Math.min(2.5, Math.abs(velocity) * 0.035);
+    this.scrollVelocity = Math.min(2.2, Math.abs(velocity) * 0.03);
   }
 
-  setBloom(val) {
-    this.bloomTarget = Math.max(0, Math.min(1, val));
+  setBloom(val) { this.bloomTarget = Math.max(0, Math.min(1, val)); }
+  setStageMode(stageIndexOrNull) { this.forcedStage = stageIndexOrNull; this.dropRipple(0, 0, 1.0); }
+  setDarkTheme(dark) { this.isDark = Boolean(dark); }
+
+  dropRipple(x = 0, z = 0, strength = 1.0) {
+    this.rippleQueue = { x, z, time: this.clockTime, strength };
   }
 
-  setStageMode(stageIndexOrNull) {
-    this.forcedStage = stageIndexOrNull;
-    this.pulse(0.9);
-  }
-
-  setDarkTheme(dark) {
-    this.isDark = Boolean(dark);
-  }
-
-  pulse(strength = 0.9) {
-    this.pulseEnergy = Math.min(1.5, this.pulseEnergy + strength);
+  pulse(strength = 1.0) {
+    this.dropRipple((Math.random() - 0.5) * 1.4, (Math.random() - 0.5) * 1.2, strength);
   }
 
   _computeTargetStage() {
     if (this.forcedStage !== null) return this.forcedStage;
     const p = this.scrollProgress;
-    if (p < 0.18) return (p / 0.18) * 1.0;                 // 0 -> 1 (Dormant Mind -> Living Blossom/Globe)
-    if (p < 0.45) return 1.0 + ((p - 0.18) / 0.27) * 1.0;   // 1 -> 2 (Blossom -> DNA Idea Waveform)
-    if (p < 0.76) return 2.0 + ((p - 0.45) / 0.31) * 1.0;   // 2 -> 3 (DNA -> Vertebral Backbone & Tunnel)
-    return 3.0 + ((p - 0.76) / 0.24) * 1.0;                 // 3 -> 4 (Backbone -> Screen-Space Contact Frame)
+    if (p < 0.18) return (p / 0.18) * 1.0;                 // 0 -> 1 (Soil/Seed -> Sprouting Tree)
+    if (p < 0.46) return 1.0 + ((p - 0.18) / 0.28) * 1.0;   // 1 -> 2 (Tree -> Rippling Pond)
+    if (p < 0.76) return 2.0 + ((p - 0.46) / 0.30) * 1.0;   // 2 -> 3 (Pond -> Wind Murmuration)
+    return 3.0 + ((p - 0.76) / 0.24) * 1.0;                 // 3 -> 4 (Murmuration -> Firefly Frame)
   }
 
   async _init() {
@@ -182,21 +187,17 @@ export class ParticleScene {
   }
 
   _initThree(THREE) {
-    const renderer = new THREE.WebGLRenderer({
-      canvas: this.canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: 'high-performance'
-    });
+    const renderer = new THREE.WebGLRenderer({ canvas: this.canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(window.innerWidth, window.innerHeight);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0, 6.2);
+    camera.position.set(0, 0.4, 6.2);
+    camera.lookAt(0, -0.1, 0);
 
-    const { pos0, pos1, pos2, pos3, pos4, col0, col1, phases } = generateMorphTargets(CONFIG.pointCount);
+    const { pos0, pos1, pos2, pos3, pos4, col0, col1, phases } = generateNaturalTargets(CONFIG.pointCount);
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(pos0, 3));
     geo.setAttribute('aPos1', new THREE.BufferAttribute(pos1, 3));
@@ -210,9 +211,10 @@ export class ParticleScene {
     const uniforms = {
       uTime: { value: 0 },
       uStage: { value: 0 },
-      uBloom: { value: 0.25 },
-      uTurbulence: { value: 0 },
+      uBloom: { value: 0.35 },
+      uWind: { value: 0.2 },
       uMouse: { value: new THREE.Vector2(0, 0) },
+      uRipple: { value: new THREE.Vector4(0, 0, -10, 0) },
       uFrameCenter: { value: new THREE.Vector2(0, 0) },
       uFrameSize: { value: new THREE.Vector2(3.8, 1.8) },
       uIsDark: { value: 0 },
@@ -242,37 +244,27 @@ export class ParticleScene {
       const fovRad = (camera.fov * Math.PI) / 180;
       const worldH = 2 * Math.tan(fovRad / 2) * camera.position.z;
       const worldW = worldH * camera.aspect;
-
-      if (!this.frameTargetEl) {
-        uniforms.uFrameCenter.value.set(0, 0);
-        uniforms.uFrameSize.value.set(worldW * 0.56, worldH * 0.34);
-        return;
-      }
-
+      if (!this.frameTargetEl) return;
       const rect = this.frameTargetEl.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
-
       const cxNdc = ((rect.left + rect.width * 0.5) / window.innerWidth) * 2 - 1;
       const cyNdc = -((rect.top + rect.height * 0.5) / window.innerHeight) * 2 + 1;
       uniforms.uFrameCenter.value.set(cxNdc * (worldW * 0.5), cyNdc * (worldH * 0.5));
-      uniforms.uFrameSize.value.set(
-        (rect.width / window.innerWidth) * worldW + 0.18,
-        (rect.height / window.innerHeight) * worldH + 0.16
-      );
+      uniforms.uFrameSize.value.set((rect.width / window.innerWidth) * worldW + 0.18, (rect.height / window.innerHeight) * worldH + 0.16);
     };
 
     const animate = () => {
       requestAnimationFrame(animate);
       const t = this.reducedMotion ? 0 : clock.getElapsedTime();
+      this.clockTime = t;
 
-      this.mouse.x += (this.mouse.tx - this.mouse.x) * 0.06;
-      this.mouse.y += (this.mouse.ty - this.mouse.y) * 0.06;
+      this.mouse.x += (this.mouse.tx - this.mouse.x) * 0.055;
+      this.mouse.y += (this.mouse.ty - this.mouse.y) * 0.055;
       this.bloomCurrent += (this.bloomTarget - this.bloomCurrent) * 0.06;
       this.darkCurrent += ((this.isDark ? 1 : 0) - this.darkCurrent) * 0.08;
-      this.pulseEnergy *= 0.92;
 
       const targetStage = this._computeTargetStage();
-      this.stageCurrent += (targetStage - this.stageCurrent) * 0.075;
+      this.stageCurrent += (targetStage - this.stageCurrent) * 0.07;
 
       const bucket = Math.min(4, Math.round(this.stageCurrent));
       if (bucket !== this.activeBucket) {
@@ -280,18 +272,17 @@ export class ParticleScene {
         this.onStageChange(bucket);
       }
 
-      // Gently slow rotation as particles lock into the rectangular contact frame
       const frameLock = Math.max(0, Math.min(1, (this.stageCurrent - 3.2) / 0.8));
-      points.rotation.y = (t * 0.08 + this.mouse.x * 0.18) * (1 - frameLock);
-      points.rotation.x = (this.mouse.y * 0.1) * (1 - frameLock);
+      points.rotation.y = (t * 0.06 + this.mouse.x * 0.16) * (1 - frameLock);
 
       updateFrameProjection();
 
       uniforms.uTime.value = t;
       uniforms.uStage.value = this.stageCurrent;
-      uniforms.uBloom.value = Math.min(1, this.bloomCurrent + Math.min(0.65, this.stageCurrent * 0.35));
-      uniforms.uTurbulence.value = Math.min(1.6, this.scrollVelocity + this.pulseEnergy * 0.45);
+      uniforms.uBloom.value = Math.min(1, this.bloomCurrent + Math.min(0.6, this.stageCurrent * 0.3));
+      uniforms.uWind.value = 0.22 + this.scrollVelocity * 0.7;
       uniforms.uMouse.value.set(this.mouse.x, this.mouse.y);
+      uniforms.uRipple.value.set(this.rippleQueue.x, this.rippleQueue.z, this.rippleQueue.time, this.rippleQueue.strength);
       uniforms.uIsDark.value = this.darkCurrent;
 
       renderer.render(scene, camera);
@@ -312,18 +303,16 @@ export class ParticleScene {
     resize();
     window.addEventListener('resize', resize, { passive: true });
     let t = 0;
-    const pts = Array.from({ length: 220 }, (_, i) => ({ a: (i / 220) * Math.PI * 2, r: 90 + (i % 7) * 18 }));
     const draw = () => {
       requestAnimationFrame(draw);
       if (!this.reducedMotion) t += 0.015;
-      const w = window.innerWidth, h = window.innerHeight;
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = this.isDark ? 'rgba(219,214,208,0.45)' : 'rgba(30,31,31,0.35)';
-      pts.forEach((p, idx) => {
-        const x = w * 0.5 + Math.cos(p.a + t * 0.4) * p.r;
-        const y = h * 0.5 + Math.sin(p.a * 2 + t * 0.5) * p.r * 0.6;
-        ctx.fillRect(x, y, idx % 5 === 0 ? 3 : 2, idx % 5 === 0 ? 3 : 2);
-      });
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.fillStyle = this.isDark ? 'rgba(219,214,208,0.4)' : 'rgba(60,90,45,0.35)';
+      for (let i = 0; i < 120; i++) {
+        const x = window.innerWidth * 0.5 + Math.cos(i * 0.5 + t * 0.4) * (90 + (i % 8) * 18);
+        const y = window.innerHeight * 0.5 + Math.sin(i * 0.7 + t * 0.3) * 110;
+        ctx.fillRect(x, y, 2, 2);
+      }
     };
     draw();
   }
