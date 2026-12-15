@@ -12,7 +12,11 @@ Traditional feedback and requirement surveys (Google Forms, Typeform clones) hav
 
 - **Conversational Intake Studio** — Visitors click expressive prompt chips or type naturally across 6 quick stages (`Category` -> `Problem` -> `Capabilities/Vibe` -> `Must-Have Requirements` -> `Scope & License` -> `Attribution`).
 - **Real-Time Blueprint Generator** — Assembles an architectural specification live in the sidebar (and in fullscreen `#studio` mode), complete with suggested stack and open-source license.
-- **Refractive 3D Three.js Backdrop + Custom `.glb` Ready** — Uses Three.js `RoomEnvironment` + `MeshPhysicalMaterial` (`transmission`, `iridescence`, `clearcoat`) for a studio-lit refractive crystal sculpture out of the box, AND includes built-in `GLTFLoader` + `DRACOLoader` support if you want to drop in your own `.glb` model via `CONFIG.customGlbUrl` in `assets/js/config.js`.
+- **Living Botanical 3D Trilogy (`Three.js`) + Drop-In `.glb` Support** — Renders three interactive 3D sculptures that grow from dormant stone and bare wood (`0%`) into lush moss, foliage, and wildflowers (`100%`) as you pitch your idea or scrub the Growth HUD:
+  1. **01 Mind (Hero):** Mossy stone profile bust with a branching tree blossoming from dormant wood into golden-ivory flowers.
+  2. **02 Hand (Studio):** Arched mossy stone hand blossoming with coral-orange & white wildflowers as requirements take shape.
+  3. **03 Backbone (Dark Footer):** Porcelain vertebral spine overgrown with grass and golden blossoms representing the open-source backbone.
+  - Also includes built-in `GLTFLoader` + `DRACOLoader` support via `CONFIG.customGlbUrl` in `assets/js/config.js`.
 - **Kinetic Editorial UI** — Warm bone (`#dbd6d0`), obsidian ink (`#1e1f1f`), and coral-vermilion (`#dc5648`) palette, `Build Zero` -> `Build Next` intro curtain, masked `clip-y` typography reveals, infinite seed marquee rows with bevel `.thumb` capsules, rounded-top dark footer (`6.25vw`), magnetic bevel cursor, and circular scroll-progress indicator.
 - **Zero-Backend Native Submission** — Works out-of-the-box on **GitHub Pages** with pre-filled GitHub Issue creation, `.md` / `.json` blueprint downloads, clipboard Markdown copy, LinkedIn sharing, and optional HTTPS webhook support.
 

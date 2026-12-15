@@ -163,9 +163,24 @@
               <span>Start Interactive Pitch</span>
               <span class="ball" aria-hidden="true"></span>
             </a>
+            <button type="button" class="pill-btn ghost" id="js-bloom-toggle" data-cursor="BLOOM">
+              <span id="js-bloom-btn-label">Watch It Blossom -></span>
+            </button>
             <a href="#blueprints" data-route="blueprints" class="pill-btn ghost" data-cursor="VIEW">
               <span>Explore Seed Ideas</span>
             </a>
+          </div>
+          <div class="bloom-hud glass-card js-iv" aria-label="3D Living Sculpture Controls">
+            <div class="bloom-stage-tabs" role="group" aria-label="3D Sculpture View">
+              <button type="button" class="hud-tab is-active" data-sculpture="auto">Auto Scroll</button>
+              <button type="button" class="hud-tab" data-sculpture="mind">01 Mind</button>
+              <button type="button" class="hud-tab" data-sculpture="hand">02 Hand</button>
+              <button type="button" class="hud-tab" data-sculpture="backbone">03 Backbone</button>
+            </div>
+            <label class="bloom-slider-wrap">
+              <span class="mono-tag" id="js-bloom-stage-text">LIFE: DORMANT (22%)</span>
+              <input type="range" min="0" max="100" value="22" id="js-bloom-slider" class="bloom-slider" />
+            </label>
           </div>
         </div>
       </div>
@@ -264,14 +279,14 @@
 
             <div class="pf-manifesto js-iv">
               <h2 class="h1-footer serif">
-                Curious minds <span class="italic-accent">ship</span> open tools.
+                The open-source <span class="italic-accent">backbone</span> grows with you.
               </h2>
             </div>
 
             <div class="pf-cols">
               <div class="pf-col">
                 <p class="pf-lead">
-                  Our goal is simple: skip static Google Forms and co-design websites, developer apps, and intelligent systems transparently with contributors from LinkedIn, GitHub, and X.
+                  Every idea pitched here adds a vertebra to our shared open-source backbone — turning dormant stone concepts into living websites, developer apps, and collaborative systems.
                 </p>
                 <div class="pf-actions">
                   <a href="#about" data-route="about" class="ui-link-ball">

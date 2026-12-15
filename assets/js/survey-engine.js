@@ -120,9 +120,10 @@ function deriveTitleAndProblem(raw, fallbackCat) {
 }
 
 export class ConversationalStudio {
-  constructor({ onPulse, onToast }) {
+  constructor({ onPulse, onToast, onBloom }) {
     this.onPulse = onPulse || (() => {});
     this.onToast = onToast || (() => {});
+    this.onBloom = onBloom || (() => {});
     this.mounts = new Set();
     this.miniElements = null;
     this.fullBlueprintMount = null;
@@ -195,6 +196,7 @@ export class ConversationalStudio {
     this.selectedMulti.clear();
     this._saveState();
     this.onPulse(1.1);
+    this.onBloom(0.18);
     this.renderAll();
     this.onToast('Studio draft reset');
   }
@@ -221,6 +223,7 @@ export class ConversationalStudio {
     this.selectedMulti = new Set(this.state.answers.vibes);
     this._saveState();
     this.onPulse(1.3);
+    this.onBloom(0.64);
     this.renderAll();
     this.onToast(`Loaded "${seed.title}" into Studio`);
   }
@@ -394,6 +397,7 @@ export class ConversationalStudio {
       if (nextIndex < STEPS.length) {
         this.state.stepIndex = nextIndex;
         this.state.messages.push({ role: 'assistant', text: STEPS[nextIndex].prompt });
+        this.onBloom(Math.min(0.9, 0.22 + nextIndex * 0.14));
       } else {
         this.state.completed = true;
         this.state.messages.push({
@@ -401,6 +405,7 @@ export class ConversationalStudio {
           text: 'Your open-source blueprint is ready! Review the spec below, submit it straight as a GitHub Issue, download it, or share on LinkedIn.',
           isBlueprintCard: true
         });
+        this.onBloom(1.0);
         this.onPulse(1.5);
       }
       this._saveState();

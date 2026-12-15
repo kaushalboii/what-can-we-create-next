@@ -7,61 +7,61 @@ import { CONFIG } from './config.js';
 
 export const SEED_BLUEPRINTS = [
   {
-    id: 'seed-webgl-portfolio',
-    title: 'Kinetic WebGL Portfolio Kit',
+    id: 'seed-biomimetic-ui',
+    title: 'Living Botanical WebGL Kit',
     category: 'Website / Web App',
-    palette: ['#1e1f1f', '#dc5648', '#dbd6d0'],
-    problem: 'Designers & devs want expressive 3D editorial sites without heavy closed-source templates.',
+    palette: ['#495b3c', '#f4c84c', '#dbd6d0'],
+    problem: 'Websites feel static and dead — let visitors grow living 3D ecosystems as they interact.',
     vibes: ['3D / WebGL', 'Minimal & Fast'],
-    requirements: 'Procedural Three.js shaders, masked typography, accessible keyboard nav, zero-build GitHub Pages export.',
+    requirements: 'InstancedMesh foliage, scroll-driven growth curves, custom GLB slot, accessible fallback.',
     scope: 'Full Open-Source App (MIT)',
     author: 'Seed Archetype',
     sourceUrl: null
   },
   {
-    id: 'seed-local-canvas',
-    title: 'Local-First Knowledge Canvas',
+    id: 'seed-mycelium-mesh',
+    title: 'Mycelium — Local-First P2P Notes',
     category: 'Mobile / Cross-Platform App',
     palette: ['#2e4a3d', '#e4955c', '#dbd6d0'],
-    problem: 'Researchers need an offline-first spatial whiteboard that syncs via plain Markdown & Git.',
-    vibes: ['Local-First / Privacy', 'Data Visualization'],
-    requirements: 'IndexedDB storage, bidirectional links, conflict-free JSON export, zero cloud lock-in.',
+    problem: 'Knowledge tools lock ideas in proprietary clouds instead of growing organically across devices.',
+    vibes: ['Local-First / Privacy', 'Real-Time Collab'],
+    requirements: 'CRDT sync, spatial mind-map tree, plain Markdown export, end-to-end encrypted peer mesh.',
     scope: 'Full Open-Source App (MIT)',
     author: 'Seed Archetype',
     sourceUrl: null
   },
   {
-    id: 'seed-agent-telemetry',
-    title: 'Open Agent Telemetry & Eval Bus',
+    id: 'seed-vertebra-backbone',
+    title: 'Vertebra — Open-Source Dependency Spine',
     category: 'System / Infrastructure',
-    palette: ['#141414', '#dc5648', '#8a9ba8'],
-    problem: 'Teams building AI workflows lack a lightweight, self-hosted trace inspector for prompts and tools.',
-    vibes: ['AI-Assisted', 'Data Visualization', 'Automation'],
-    requirements: 'OpenTelemetry collector, replay timeline UI, latency/token cost breakdown, Docker one-liner.',
+    palette: ['#141414', '#629642', '#f7e7a9'],
+    problem: 'Maintainers cannot visually spot fragile single-maintainer packages in their dependency backbone.',
+    vibes: ['Data Visualization', 'Automation'],
+    requirements: 'SBOM graph parser, bus-factor health scoring, automated funding & PR readiness alerts.',
+    scope: 'Modular System (Apache-2.0)',
+    author: 'Seed Archetype',
+    sourceUrl: null
+  },
+  {
+    id: 'seed-photosynth-scheduler',
+    title: 'Photosynth — Carbon-Aware Job Runner',
+    category: 'System / Infrastructure',
+    palette: ['#2f3b22', '#dc5648', '#f4efe6'],
+    problem: 'Batch AI & CI workloads burn peak fossil energy when they could bloom during green-grid hours.',
+    vibes: ['Automation', 'AI-Assisted'],
+    requirements: 'Grid carbon API hooks, Kubernetes/GitHub Actions adapter, live savings dashboard.',
     scope: 'Modular System (Apache-2.0)',
     author: 'Seed Archetype',
     sourceUrl: null
   },
   {
     id: 'seed-conversational-intake',
-    title: 'Formless Conversational Survey SDK',
+    title: 'Seedling — Formless Survey SDK',
     category: 'AI / Agent Tool',
     palette: ['#563322', '#e0835b', '#dbd6d0'],
     problem: 'Product builders get <15% completion on long static Google Forms shared on LinkedIn.',
     vibes: ['Minimal & Fast', 'AI-Assisted', 'Automation'],
-    requirements: 'Drop-in JSON schema, adaptive quick-pick chips, live Markdown spec generator, GitHub/Webhook adapters.',
-    scope: 'Weekend Prototype (MIT)',
-    author: 'Seed Archetype',
-    sourceUrl: null
-  },
-  {
-    id: 'seed-devtools-accessibility',
-    title: 'Live Contrast & Motion Auditor',
-    category: 'Website / Web App',
-    palette: ['#3c3c3c', '#dc5648', '#f4ede4'],
-    problem: 'Creative WebGL websites often break screen readers and reduced-motion accessibility.',
-    vibes: ['Minimal & Fast', 'Automation'],
-    requirements: 'Automated WCAG contrast check, prefers-reduced-motion simulator, keyboard focus-trap inspector.',
+    requirements: 'Drop-in JSON schema, adaptive quick-pick chips, live Markdown spec generator, GitHub Issues export.',
     scope: 'Weekend Prototype (MIT)',
     author: 'Seed Archetype',
     sourceUrl: null
@@ -93,7 +93,7 @@ export async function fetchCommunityBlueprints() {
         id: `gh-${item.number}`,
         title: item.title.replace(/^\[Idea\]\s*/i, '').slice(0, 90),
         category: 'Community Idea',
-        palette: ['#1e1f1f', '#dc5648', '#dbd6d0'],
+        palette: ['#495b3c', '#dc5648', '#f4c84c'],
         problem: (item.body || 'Submitted via GitHub Issues').slice(0, 180),
         vibes: (Array.isArray(item.labels) ? item.labels.map((l) => l.name).filter(Boolean).slice(0, 3) : ['Open Source']),
         requirements: 'Open GitHub issue — click GitHub Issue or Remix to expand.',
@@ -128,7 +128,6 @@ export function renderMarquee(container, items, onRemix) {
       const unit = document.createElement('span');
       unit.className = 'mq-item';
 
-      // Signature bevel pill capsule
       const capsule = document.createElement('span');
       capsule.className = 'mq-capsule';
       const art = document.createElement('span');

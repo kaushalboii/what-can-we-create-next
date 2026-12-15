@@ -414,6 +414,55 @@ body[data-menu-opened="true"] .ui-navi-wrap {
 
 .hero-actions.is-visible { opacity: 1; transform: translateY(0); }
 
+.bloom-hud {
+  margin: 1.4rem auto 0;
+  padding: 0.65rem 1rem;
+  max-width: 680px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 1s var(--ease-expo) 0.35s, transform 1s var(--ease-expo) 0.35s;
+}
+
+.bloom-hud.is-visible { opacity: 1; transform: translateY(0); }
+
+.bloom-stage-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+.hud-tab {
+  border: 1px solid rgba(30, 31, 31, 0.2);
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-pill);
+  padding: 0.32rem 0.72rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+
+.hud-tab.is-active,
+.hud-tab:hover {
+  background: var(--col-black);
+  color: var(--col-white);
+  border-color: var(--col-black);
+}
+
+.bloom-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.bloom-slider {
+  accent-color: var(--col-orange);
+  width: 120px;
+  cursor: pointer;
+}
+
 .pill-btn {
   display: inline-flex;
   align-items: center;

@@ -142,10 +142,56 @@ function bootstrap() {
   const bgScene = new BackgroundScene(canvas);
   const updateScroll = initScrollEffects(bgScene);
 
+  // Bloom HUD & Sculpture Switcher
+  const bloomSlider = document.getElementById('js-bloom-slider');
+  const bloomStageText = document.getElementById('js-bloom-stage-text');
+  const bloomToggleBtn = document.getElementById('js-bloom-toggle');
+  const bloomBtnLabel = document.getElementById('js-bloom-btn-label');
+
+  const applyBloom = (val) => {
+    const v = Math.max(0, Math.min(1, val));
+    bgScene.setBloom(v);
+    const pct = Math.round(v * 100);
+    if (bloomSlider) bloomSlider.value = String(pct);
+    const stageName = pct < 25 ? 'DORMANT' : pct < 55 ? 'SPROUTING' : pct < 85 ? 'CANOPY' : 'FULL BLOSSOM';
+    if (bloomStageText) bloomStageText.textContent = `LIFE: ${stageName} (${pct}%)`;
+    if (bloomBtnLabel) bloomBtnLabel.textContent = pct >= 90 ? 'Reset to Dormant' : 'Watch It Blossom ->';
+  };
+
+  if (bloomSlider) {
+    bloomSlider.addEventListener('input', () => applyBloom(Number(bloomSlider.value) / 100));
+  }
+
+  if (bloomToggleBtn) {
+    bloomToggleBtn.addEventListener('click', () => {
+      const current = bloomSlider ? Number(bloomSlider.value) / 100 : 0.22;
+      applyBloom(current >= 0.9 ? 0.08 : 1.0);
+      bgScene.pulse(1.2);
+    });
+  }
+
+  document.querySelectorAll('.hud-tab[data-sculpture]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.hud-tab[data-sculpture]').forEach((t) => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      const mode = tab.dataset.sculpture;
+      bgScene.setSculptureMode(mode === 'auto' ? null : mode);
+    });
+  });
+
   const studio = new ConversationalStudio({
     onPulse: (s) => bgScene.pulse(s),
-    onToast: showToast
+    onToast: showToast,
+    onBloom: applyBloom
   });
+
+  if (studio.state && studio.state.completed) {
+    applyBloom(1.0);
+  } else if (studio.state && studio.state.stepIndex > 0) {
+    applyBloom(Math.min(0.9, 0.22 + studio.state.stepIndex * 0.14));
+  } else {
+    applyBloom(0.22);
+  }
 
   studio.bindMiniPreview({
     stepLabel: document.getElementById('js-inline-step-label'),
